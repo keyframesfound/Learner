@@ -7,13 +7,27 @@ git checkout -- . 2>/dev/null || true
 git fetch --all -q
 git reset --hard origin/main
 
-# schema + seed are idempotent; a failure here must not take the app down
-if grep -q '^DATABASE_URL=' .env; then
-  DBURL=$(grep '^DATABASE_URL=' .env | cut -d= -f2-)
+DBURL=$(grep -m1 '^DATABASE_URL=' .env | cut -d= -f2- || true)
+count() { psql "$DBURL" -tAc "$1" 2>/dev/null | tr -d ' '; }
+
+# schema changes are idempotent; a failure here must not take the app down
+if [ -n "$DBURL" ]; then
+  psql "$DBURL" -q -v ON_ERROR_STOP=1 -f ops/migrate-ship.sql || echo "ship-migrate: warning"
   psql "$DBURL" -q -v ON_ERROR_STOP=1 -f db/migrate-prod.sql || echo "migrate: warning"
-  psql "$DBURL" -q -v ON_ERROR_STOP=1 -f db/seed.sql || echo "seed: warning"
-  if [ -f db/seed-f2.sql ]; then
+
+  # seeds fill what is missing and never touch what is there: the block inserts
+  # have no dedupe, so an unconditional re-seed would duplicate every question
+  if [ "$(count "select count(*) from lessons")" = "0" ]; then
+    psql "$DBURL" -q -v ON_ERROR_STOP=1 -f db/seed.sql || echo "seed: warning"
+  fi
+  if [ "$(count "select count(*) from lessons where module_id = 'sci.f2'")" = "0" ]; then
     psql "$DBURL" -q -v ON_ERROR_STOP=1 -f db/seed-f2.sql || echo "seed-f2: warning"
+  fi
+  if [ "$(count "select count(*) from blocks where kind = 'vocab'")" = "0" ]; then
+    psql "$DBURL" -q -v ON_ERROR_STOP=1 -f db/seed-vocab.sql || echo "seed-vocab: warning"
+  fi
+  if [ "$(count "select count(*) from teachers")" = "0" ]; then
+    psql "$DBURL" -q -v ON_ERROR_STOP=1 -f db/seed-teachers.sql || echo "seed-teachers: warning"
   fi
 fi
 
