@@ -23,9 +23,8 @@ if [ -n "$DBURL" ]; then
   if [ "$(count "select count(*) from lessons where module_id = 'sci.f2'")" = "0" ]; then
     psql "$DBURL" -q -v ON_ERROR_STOP=1 -f db/seed-f2.sql || echo "seed-f2: warning"
   fi
-  if [ "$(count "select count(*) from blocks where kind = 'vocab'")" = "0" ]; then
-    psql "$DBURL" -q -v ON_ERROR_STOP=1 -f db/seed-vocab.sql || echo "seed-vocab: warning"
-  fi
+  # insert-if-empty per chapter: safe to run every deploy
+  psql "$DBURL" -q -v ON_ERROR_STOP=1 -f db/seed-vocab.sql || echo "seed-vocab: warning"
   if [ "$(count "select count(*) from teachers")" = "0" ]; then
     psql "$DBURL" -q -v ON_ERROR_STOP=1 -f db/seed-teachers.sql || echo "seed-teachers: warning"
   fi
