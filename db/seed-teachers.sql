@@ -38,7 +38,7 @@ on conflict (id) do update set
 -- PLACEHOLDER: replace with a teacher who has agreed before any student sees this
 insert into teachers (id, name, track_id, module_id, star, portrait, quip, status, consent, ord)
 -- demo-a is the routine ICT raid boss until a real ★1/★2 teacher agrees to it.
-values ('demo-a', 'Teacher A', 'ict', 'ict.e2c', 1, '{}'::jsonb, '', 'active', true, 0)
+values ('demo-a', 'Eric Chan', 'ict', 'ict.e2c', 1, '{}'::jsonb, '', 'active', true, 0)
 on conflict (id) do update set
   name      = excluded.name,
   track_id  = excluded.track_id,

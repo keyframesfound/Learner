@@ -261,7 +261,7 @@ export default function LoadingScreen() {
 
           <div className="vl-bar" aria-hidden="true">
             {Array.from({ length: 14 }, (_, i) => (
-              <i key={i} style={{ animationDelay: i * 150 + "ms" }} />
+              <i key={i} style={{ animationDelay: i * 320 + "ms" }} />
             ))}
           </div>
 

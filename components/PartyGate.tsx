@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { PartyView } from "@/lib/party";
+import type { RaidSource } from "@/lib/repo";
 import { ROBOT_SVG } from "@/lib/sprites";
 import { portraitSvg } from "@/lib/portrait";
 
@@ -28,7 +29,11 @@ function initials(name: string) {
 
 type Mode = "choose" | "join" | "lobby";
 
-export default function PartyGate() {
+export default function PartyGate({ sources }: { sources: RaidSource[] }) {
+  const [sourceId, setSourceId] = useState(sources[0]?.id ?? "");
+  const source = sources.find((s) => s.id === sourceId) ?? sources[0];
+  const bosses = source?.bosses ?? [];
+  const [bossId, setBossId] = useState(bosses[0]?.id ?? "");
   const router = useRouter();
   const [mode, setMode] = useState<Mode>("choose");
   const [view, setView] = useState<PartyView | null>(null);
@@ -85,7 +90,11 @@ export default function PartyGate() {
     setBusy(true);
     setError("");
     try {
-      const r = await fetch(API, { method: "POST" });
+      const r = await fetch(API, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ moduleId: source?.id, teacherId: bossId || undefined }),
+      });
       if (r.status === 401) { setSignedOut(true); return; }
       const data = (await r.json().catch(() => null)) as PartyView | { error?: string } | null;
       if (!r.ok || !data || !("code" in data)) {
@@ -190,7 +199,9 @@ export default function PartyGate() {
             <h1>Boss battle</h1>
             <div className="mod" style={{ marginTop: 4 }}>5 players · 30s a question · 4 lives</div>
           </div>
-          <span className="streak">Unit 1 · Mr Eric Chan</span>
+          <span className="streak">
+            {source ? source.code : "No class"}
+          </span>
         </div>
 
         <div className="pg-hero">
@@ -207,8 +218,57 @@ export default function PartyGate() {
           </div>
         </div>
 
+        {sources.length === 0 ? (
+          <div className="party-note" style={{ margin: "14px 16px 0" }}>
+            You are not in a class yet. A teacher has to add you before you can raid —
+            ask them for the class join code.
+          </div>
+        ) : (
+          <>
+            <div className="pg-pick">
+              <span className="pg-pick-lbl">Curriculum</span>
+              <div className="pg-pick-row">
+                {sources.map((s) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    className={"pg-chip" + (s.id === source?.id ? " on" : "")}
+                    aria-pressed={s.id === source?.id}
+                    onClick={() => {
+                      setSourceId(s.id);
+                      setBossId(s.bosses[0]?.id ?? "");
+                    }}
+                  >
+                    {s.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="pg-pick">
+              <span className="pg-pick-lbl">Boss</span>
+              <div className="pg-pick-row">
+                {bosses.map((b) => (
+                  <button
+                    key={b.id}
+                    type="button"
+                    className={"pg-chip pg-boss" + (b.id === bossId ? " on" : "")}
+                    aria-pressed={b.id === bossId}
+                    onClick={() => setBossId(b.id)}
+                  >
+                    <span className="pg-boss-art" aria-hidden="true">
+                      <span dangerouslySetInnerHTML={{ __html: portraitSvg(b.portrait, { pose: 1 }) }} />
+                    </span>
+                    {b.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </>
+        )}
+
         <div className="party-grid">
-          <button className="party-card" onClick={create} disabled={busy}>
+          <button className="party-card" onClick={create} disabled={busy || sources.length === 0}>
             <span className="pc-top">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
                 strokeWidth="2.2" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>

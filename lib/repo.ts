@@ -123,14 +123,14 @@ export async function getPath(userId: string, moduleId?: string) {
     [userId, mod.id],
   );
 
-  let found = false;
+  /* No chapter gates the next one. A class works through the book in the order
+     its teacher sets, so every published chapter with questions is open from the
+     first day; only a chapter with nothing to answer stays closed. */
   const lessons: PathLesson[] = rows.map((r) => {
     const items = Number(r.items);
     const done = Number(r.done);
-    let state: PathLesson["state"] = "lock";
-    if (items > 0 && done >= items) state = "done";
-    else if (!found) { state = "now"; found = true; }
-    if (items === 0) state = "lock";
+    const state: PathLesson["state"] =
+      items === 0 ? "lock" : done >= items ? "done" : "now";
     return { id: r.id, slug: r.slug, title: r.title, minutes: Number(r.minutes), items, done, state };
   });
 
@@ -249,6 +249,64 @@ export async function getLesson(slug: string, opts: { allowHidden?: boolean } = 
     .map((b) => toItem(b, "Key word"));
 
   return { lesson, items, notes, vocab };
+}
+
+/* ── the raid lobby: what this student is actually in ─────────────────────── */
+
+export type RaidBoss = { id: string; name: string; star: number; portrait: Record<string, unknown> };
+export type RaidSource = { id: string; code: string; name: string; track: string; bosses: RaidBoss[] };
+
+/** the modules this student's classes point at — the only ones worth offering */
+export async function enrolledModuleIds(userId: string): Promise<string[]> {
+  const { rows } = await pool.query<{ module_id: string }>(
+    `select c.module_id
+       from enrollments e join classes c on c.id = e.class_id
+      where e.student_id = $1 and c.module_id is not null
+      group by c.module_id`,
+    [userId],
+  );
+  return rows.map((r) => r.module_id);
+}
+
+/**
+ * A curriculum's raid bosses: its own teachers first, then the same subject, then
+ * anyone on the roster. A science class with no science teacher still gets a
+ * fight — an empty picker would just be a dead end.
+ */
+export async function raidBosses(moduleId: string): Promise<RaidBoss[]> {
+  const { rows } = await pool.query(
+    `select t.id, t.name, t.star, t.portrait
+       from teachers t
+      where t.consent = true and t.status = 'active'
+      order by (t.module_id = $1) desc nulls last,
+               (t.track_id = (select track_id from modules where id = $1)) desc nulls last,
+               t.ord, t.star, t.id`,
+    [moduleId],
+  );
+  return rows.map((r) => ({
+    id: String(r.id),
+    name: String(r.name),
+    star: Math.min(5, Math.max(1, Math.trunc(Number(r.star)))),
+    portrait: (r.portrait ?? {}) as Record<string, unknown>,
+  }));
+}
+
+/** every curriculum the student is enrolled in, with the bosses each can field */
+export async function raidSources(userId: string): Promise<RaidSource[]> {
+  const ids = await enrolledModuleIds(userId);
+  if (ids.length === 0) return [];
+  const { rows } = await pool.query(
+    `select m.id, m.code, m.name, m.track_id as track
+       from modules m where m.id = any($1::text[]) order by m.ord, m.name`,
+    [ids],
+  );
+  const out: RaidSource[] = [];
+  for (const r of rows) {
+    const bosses = await raidBosses(String(r.id));
+    if (bosses.length === 0) continue; /* no roster at all: nothing to raid */
+    out.push({ id: String(r.id), code: String(r.code), name: String(r.name), track: String(r.track), bosses });
+  }
+  return out;
 }
 
 export type WordChapter = {

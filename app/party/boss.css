@@ -109,8 +109,24 @@
   min-height: 286px;
   overflow: hidden;
   border-bottom: 3px solid var(--ink);
-  background: linear-gradient(180deg, #F9F5E7 0%, #F1EDDC 54%, #E8E4D0 100%);
+  /* the school courtyard, pixel-drawn — the same backdrop the raid had on the box */
+  background-color: #BFD9F2;
+  background-image:
+    linear-gradient(to bottom, rgba(12, 20, 30, .10) 0%, rgba(12, 20, 30, 0) 38%,
+                    rgba(12, 20, 30, .20) 100%),
+    url("/learner/scene/boss-campus.png");
+  background-size: cover, cover;
+  background-position: center top, center 40%;
+  background-repeat: no-repeat, no-repeat;
+  image-rendering: pixelated;
 }
+
+/* the courtyard is the whole scene now: the drawn sun, hills and ink ground line
+   are gone, and the actors stand on the lawn */
+.v-boss .vb-stage .vb-sun,
+.v-boss .vb-stage .vb-scene,
+.v-boss .vb-stage .vb-ground { display: none; }
+.v-boss .vb-halftone { opacity: .35; mix-blend-mode: multiply; }
 .v-boss .vb-stage.vb-shake { animation: vb-shake .32s ease-out; }
 
 .v-boss .vb-scene {
@@ -367,6 +383,14 @@
   padding: 11px 12px 12px;
   display: grid;
   gap: 9px;
+  /* the classroom sits under the cards, scrimmed to paper so the question stays
+     the highest-contrast thing on the screen */
+  background-image:
+    linear-gradient(rgba(242, 239, 230, .90), rgba(242, 239, 230, .94)),
+    url("/learner/scene/classroom.png");
+  background-size: cover;
+  background-position: center 62%;
+  image-rendering: pixelated;
 }
 .v-boss .vb-ask {
   display: grid;

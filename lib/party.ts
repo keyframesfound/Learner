@@ -251,11 +251,30 @@ async function loadBoss(client: PoolClient, id: string | null): Promise<PartyVie
 }
 
 /** Create a party and seat the host. */
-export async function createParty(userId: string, moduleId?: string): Promise<PartyResult> {
+export async function createParty(
+  userId: string,
+  moduleId?: string,
+  teacherId?: string,
+): Promise<PartyResult> {
   const module = (moduleId ?? "").trim() || DEFAULT_MODULE;
   const { rows: mods } = await pool.query<{ id: string }>("select id from modules where id = $1", [module]);
   if (!mods[0]) return fail("That module does not exist.", 400);
-  const bossId = await pickBossId(module);
+
+  /* the host may name the boss; it has to be one this curriculum can field */
+  let bossId: string | null = null;
+  const wanted = (teacherId ?? "").trim();
+  if (wanted) {
+    const { rows: bossRows } = await pool.query<{ id: string }>(
+      `select t.id from teachers t
+        where t.id = $1 and t.consent = true and t.status = 'active'
+          and (t.module_id = $2
+               or (t.module_id is null
+                   and t.track_id = (select track_id from modules where id = $2)))`,
+      [wanted, module],
+    );
+    bossId = bossRows[0]?.id ?? null;
+  }
+  if (!bossId) bossId = await pickBossId(module);
 
   for (let attempt = 0; attempt < 8; attempt++) {
     const code = makeCode(6);

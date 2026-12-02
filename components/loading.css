@@ -364,7 +364,7 @@
   .v-loading .vl-fig-arm,
   .v-loading .vl-fig-leg { animation: none; }
   .v-loading .vl-bar i { animation: none; }
-  .v-loading .vl-bar i:nth-child(-n+9) { background: var(--ink); }
+  .v-loading .vl-bar i:nth-child(-n+12) { background: var(--ink); }
 }
 
 /* first paint of a session: the loading screen, then it fades even without JS */
@@ -375,11 +375,13 @@
   display: grid;
   place-items: center;
   background: var(--paper);
-  animation: veil-out .55s ease 3s forwards;
+  /* the no-JS fallback must not outrun the five second timer in StartupVeil:
+     it starts fading at 4.45s and is gone at 5s, the moment React unmounts it */
+  animation: veil-out .55s ease 4.45s forwards;
 }
 @keyframes veil-out {
   to { opacity: 0; visibility: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .startup-veil { animation-duration: .01s; animation-delay: 3s; }
+  .startup-veil { animation-duration: .01s; animation-delay: 4.45s; }
 }

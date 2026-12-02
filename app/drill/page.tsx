@@ -104,11 +104,8 @@ export default async function Path({
             const no = String(idx + 1).padStart(2, "0");
             const meta = `${l.items} ${l.items === 1 ? "item" : "items"} · ${l.minutes} min`;
             if (l.state === "lock") {
-              /* only the first locked row names the lesson that opens it */
-              const prev = idx > 0 ? path.lessons[idx - 1] : undefined;
-              const hint = prev?.state === "now"
-                ? `Locked · finish ${String(idx).padStart(2, "0")}`
-                : "Locked";
+              /* a closed row is a chapter with no questions, not a gate */
+              const hint = "No questions yet";
               return (
                 <div key={l.id} className="row lock">
                   <span className="no">{no}</span>

@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { HEROES, ROBOT_SVG } from "@/lib/sprites";
+import { CHIBI_HEROES as HEROES } from "@/lib/chibi";
+import { ROBOT_SVG } from "@/lib/sprites";
 import { portraitSvg } from "@/lib/portrait";
 import type { PartyView } from "@/lib/party";
 import "@/app/party/boss.css";
