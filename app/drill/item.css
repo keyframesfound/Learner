@@ -502,14 +502,6 @@
 
 .v-item .v-words-open { margin-top: 10px; }
 
-/* the same classroom behind a drill, a touch fainter than the path */
-.v-item {
-  background-color: var(--paper);
-  background-image:
-    linear-gradient(rgba(242, 239, 230, .84), rgba(242, 239, 230, .92)),
-    url("/learner/scene/classroom.png");
-  background-size: cover;
-  background-position: center 58%;
-  background-attachment: fixed;
-  image-rendering: pixelated;
-}
+/* the room is painted on the app shell in globals.css; the screen stays out of
+   the way so the pixel art is not double-scrimmed into grey */
+.v-item { background-color: transparent; }

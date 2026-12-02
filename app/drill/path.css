@@ -14,6 +14,7 @@
 .v-path .subs{
   flex:0 0 auto;
   padding:18px 24px 16px 18px;
+  background:rgba(246,243,234,.94);
   overflow-x:auto; overflow-y:hidden;
   scrollbar-width:none; -webkit-overflow-scrolling:touch;
 }
@@ -116,14 +117,19 @@
   .v-path .row:active{ transform:none; }
 }
 
-/* the classroom sits behind the path, scrimmed to paper so the rows stay readable */
+/* the drill section sits inside the classroom, in pixel art */
 .v-path {
-  background-color: var(--paper);
+  flex: 1 0 auto;
   background-image:
-    linear-gradient(rgba(242, 239, 230, .80), rgba(242, 239, 230, .88)),
-    url("/learner/scene/classroom.png");
-  background-size: cover;
-  background-position: center 58%;
-  background-attachment: fixed;
+    linear-gradient(180deg,
+      rgba(246, 243, 234, .34) 0%,
+      rgba(246, 243, 234, .16) 30%,
+      rgba(246, 243, 234, .3) 70%,
+      rgba(246, 243, 234, .5) 100%),
+    url(/learner/scene/classroom.png);
+  background-position: center, center 38%;
+  background-size: cover, cover;
+  background-repeat: no-repeat;
+  background-attachment: local, local;
   image-rendering: pixelated;
 }

@@ -762,3 +762,28 @@ img, svg, video, canvas { max-width: 100%; }
   .done-title { font-size: 30px; }
   .notes-title { font-size: 27px; }
 }
+
+/* ── the drill section sits in the classroom ────────────────────────────
+   Applied to the app shell, not the screen, so the pixel art runs the full
+   width of the viewport instead of stopping at the content column. */
+.app:has(.v-path),
+.app:has(.v-item) {
+  background-image:
+    linear-gradient(180deg,
+      rgba(246, 243, 234, .7) 0%,
+      rgba(246, 243, 234, .46) 26%,
+      rgba(246, 243, 234, .48) 68%,
+      rgba(246, 243, 234, .64) 100%),
+    url(/learner/scene/classroom.png);
+  background-position: center, center 38%;
+  background-size: cover, cover;
+  background-repeat: no-repeat, no-repeat;
+  image-rendering: pixelated;
+  background-attachment: fixed, fixed;
+}
+
+/* on a wide screen the screens step aside so the room runs behind them */
+@media (min-width: 900px) {
+  .app:has(.v-item) .v-item,
+  .app:has(.v-path) .v-path { background-color: transparent; background-image: none; }
+}
