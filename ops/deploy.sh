@@ -17,7 +17,7 @@ if [ -n "$DBURL" ]; then
 
   # seeds fill what is missing and never touch what is there: the block inserts
   # have no dedupe, so an unconditional re-seed would duplicate every question
-  if [ "$(count "select count(*) from lessons")" = "0" ]; then
+  if [ "$(count "select count(*) from modules where id = 'ict.e2c'")" = "0" ]; then
     psql "$DBURL" -q -v ON_ERROR_STOP=1 -f db/seed.sql || echo "seed: warning"
   fi
   if [ "$(count "select count(*) from lessons where module_id = 'sci.f2'")" = "0" ]; then
