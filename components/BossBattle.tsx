@@ -281,6 +281,10 @@ export default function BossBattle({ code }: { code: string }) {
 
   const title = survivors === 0 ? "Party down" : bossHp === 0 ? "Boss cleared" : "Raid over";
   const bossStar = view.boss?.star ?? 1;
+  /* a boss may carry a hand-drawn sprite; the generated portrait is the fallback */
+  const bossPortrait = view.boss?.portrait as { sprite?: unknown } | undefined;
+  const bossSprite =
+    bossPortrait && typeof bossPortrait.sprite === "string" ? bossPortrait.sprite : null;
   const track = view.payout?.unlock ?? null;
   const trackPct = track ? Math.min(100, Math.round((track.have / track.need) * 100)) : 0;
 
@@ -343,13 +347,23 @@ export default function BossBattle({ code }: { code: string }) {
           <div className="vb-boss-side">
             <div className="vb-boss-art">
               <span className="vb-shadow" aria-hidden="true" />
-              <div
-                key={bossHit}
-                className={"vb-art" + (bossHit > 0 ? " vb-hurt" : "")}
-                dangerouslySetInnerHTML={{
-                  __html: view.boss ? portraitSvg(view.boss.portrait, { pose: 1 }) : ROBOT_SVG,
-                }}
-              />
+              {bossSprite ? (
+                <img
+                  key={bossHit}
+                  className={"vb-art vb-boss-img" + (bossHit > 0 ? " vb-hurt" : "")}
+                  src={"/learner" + bossSprite}
+                  alt=""
+                  draggable={false}
+                />
+              ) : (
+                <div
+                  key={bossHit}
+                  className={"vb-art" + (bossHit > 0 ? " vb-hurt" : "")}
+                  dangerouslySetInnerHTML={{
+                    __html: view.boss ? portraitSvg(view.boss.portrait, { pose: 1 }) : ROBOT_SVG,
+                  }}
+                />
+              )}
             </div>
           </div>
 

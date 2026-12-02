@@ -799,3 +799,14 @@
   .v-boss .vb-answer,
   .v-boss .vb-track-bar i { transition: none !important; }
 }
+
+/* a hand-drawn boss sprite stands where the portrait did */
+.v-boss .vb-boss-art .vb-boss-img {
+  display: block;
+  height: clamp(180px, 30vh, 264px);
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 6px 0 rgba(17, 17, 17, .16));
+}
