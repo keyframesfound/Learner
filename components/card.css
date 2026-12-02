@@ -1,0 +1,479 @@
+/* Teacher card — the §6 presentation ladder as CSS over one inline SVG.
+   Nothing here may reach another screen: every selector is scoped to .v-card.
+   Star drives everything through .is-star-N; ownership through .is-own /
+   .is-locked. Every idle, blink, ray, foil and ring animation lives behind
+   prefers-reduced-motion: no-preference, so the static card is the default. */
+
+.v-card {
+  /* Archivo Black has no CJK coverage, so names and quips take the system CJK
+     face and are sized separately — docs/GAME-LOOP.md §8 */
+  --tc-cjk: "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
+  position: relative;
+  isolation: isolate;
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+.v-card.is-grid {
+  display: block;
+}
+
+/* ── surface ───────────────────────────────── */
+.v-card .tc-surface {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 5px 5px 0 var(--ink);
+  color: inherit;
+  text-align: left;
+}
+.v-card.is-grid .tc-surface { aspect-ratio: 3 / 4; }
+.v-card.is-locked .tc-surface { background: var(--paper); box-shadow: 5px 5px 0 var(--line); }
+/* rarity still reads before the card is yours: a legendary silhouette is gold */
+.v-card.is-locked.is-star-2 .tc-surface { box-shadow: 5px 5px 0 #C9CCE6; }
+.v-card.is-locked.is-star-3 .tc-surface { box-shadow: 5px 5px 0 #C3D69B; }
+.v-card.is-locked.is-star-4 .tc-surface { box-shadow: 5px 5px 0 var(--orange); }
+.v-card.is-locked.is-star-5 .tc-surface { box-shadow: 5px 5px 0 var(--gold); }
+.v-card.is-locked.is-star-2 .tc-art { background: #F3F3FB; }
+.v-card.is-locked.is-star-3 .tc-art { background: #F6FBE6; }
+.v-card.is-locked.is-star-4 .tc-art { background: #FFF1EB; }
+.v-card.is-locked.is-star-5 .tc-art { background: #FFF6DC; }
+.v-card.is-locked.is-star-5 .tc-wash {
+  background:
+    repeating-linear-gradient(135deg, transparent 0 7px, rgba(17, 17, 17, .05) 7px 9px),
+    rgba(255, 201, 74, .2);
+}
+.v-card.is-locked.is-star-4 .tc-wash {
+  background:
+    repeating-linear-gradient(135deg, transparent 0 7px, rgba(17, 17, 17, .05) 7px 9px),
+    rgba(255, 77, 28, .1);
+}
+.v-card.is-locked .tc-stars { opacity: .4; }
+
+/* ── portrait ──────────────────────────────── */
+.v-card .tc-art {
+  position: relative;
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  align-items: end;
+  justify-items: center;
+  background: var(--paper);
+  border-bottom: 3px solid var(--ink);
+  overflow: hidden;
+}
+.v-card.is-full .tc-art {
+  flex: none;
+  padding-top: 8px;
+}
+.v-card .tc-art.is-btn {
+  width: 100%;
+  border: 0;
+  border-bottom: 3px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  appearance: none;
+}
+.v-card .tc-art.is-btn:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: -6px;
+}
+.v-card .tc-frame { grid-area: 1 / 1; display: none; width: 100%; justify-self: center; }
+.v-card .tc-frame.is-on { display: block; }
+.v-card .tc-frame svg { display: block; width: 100%; height: auto; }
+.v-card.is-full .tc-frame { width: 78%; max-width: 240px; }
+
+/* a locked portrait is a wash, never a legible face: flattened to ink at low
+   opacity, then hatched over */
+.v-card .tc-art.is-locked svg { filter: brightness(0); opacity: .16; }
+.v-card .tc-wash {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 7px, rgba(17, 17, 17, .05) 7px 9px),
+    rgba(242, 239, 230, .55);
+}
+
+/* ── text ──────────────────────────────────── */
+.v-card .tc-body {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 7px;
+  padding: 10px 11px 12px;
+  background: #fff;
+}
+.v-card.is-locked .tc-body { background: var(--paper); }
+.v-card.is-full .tc-body { padding: 14px 16px 18px; gap: 10px; }
+
+.v-card .tc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+
+.v-card .tc-name {
+  display: block;
+  min-width: 0;
+  font-family: var(--tc-cjk);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: .2px;
+  overflow-wrap: anywhere;
+}
+.v-card.is-full .tc-name { font-size: 26px; line-height: 1.22; letter-spacing: -.2px; }
+
+.v-card .tc-stars {
+  display: inline-flex;
+  gap: 1px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.v-card .tc-stars.is-lg { font-size: 17px; padding-top: 4px; }
+.v-card .tc-stars span.is-on { color: var(--ink); }
+.v-card.is-star-5 .tc-stars span.is-on { color: var(--gold); text-shadow: 1px 1px 0 var(--ink); }
+
+.v-card .tc-quip-row { display: flex; align-items: flex-start; gap: 8px; }
+.v-card .tc-quip {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--tc-cjk);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.v-card .tc-say {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-top: -2px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+.v-card .tc-say svg { width: 15px; height: 15px; }
+.v-card .tc-say:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.v-card .tc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: .4px;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.v-card .tc-meta b { color: var(--ink); font-weight: 700; }
+
+/* ── segmented progress ────────────────────── */
+.v-card .tc-prog { display: grid; gap: 5px; }
+.v-card .tc-bar { display: flex; gap: 2px; }
+.v-card .tc-bar i {
+  flex: 1;
+  min-width: 0;
+  height: 8px;
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  background: transparent;
+}
+.v-card .tc-bar i.is-on { background: var(--ink); }
+.v-card .tc-count {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .3px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── craft ─────────────────────────────────── */
+.v-card .tc-craft {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 2px;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--lime);
+  font-family: var(--tc-cjk);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, .35);
+  transition: transform .09s ease, box-shadow .09s ease;
+}
+.v-card .tc-craft:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 1px 1px 0 rgba(0, 0, 0, .35); }
+.v-card .tc-craft:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+.v-card .tc-craft:disabled {
+  cursor: progress;
+  opacity: .7;
+}
+
+/* ── flashcards ────────────────────────────── */
+.v-card .tc-flash {
+  display: grid;
+  gap: 8px;
+  margin-top: 2px;
+  padding-top: 12px;
+  border-top: 3px solid var(--ink);
+}
+.v-card .tc-flash-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.v-card .tc-flash-head h3 {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.v-card .tc-flash-count {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.v-card .tc-flash-face {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  min-height: 82px;
+  padding: 11px 12px 13px;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.v-card .tc-flash-side {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.v-card .tc-flash-text {
+  font-family: var(--tc-cjk);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.v-card .tc-flash-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.v-card .tc-flash-actions button {
+  flex: 1 1 auto;
+  min-height: 42px;
+  min-width: 62px;
+  padding: 0 10px;
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform .09s ease, box-shadow .09s ease;
+}
+.v-card .tc-flash-actions button:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+.v-card .tc-flash-actions button:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+.v-card .tc-flash-actions button:disabled {
+  opacity: .4;
+  box-shadow: none;
+  cursor: default;
+}
+.v-card .tc-voice-off {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+/* ── 4★ rays ───────────────────────────────── */
+.v-card .tc-rays { display: none; }
+.v-card.is-star-4 .tc-rays,
+.v-card.is-star-5 .tc-rays {
+  position: absolute;
+  inset: -12px;
+  z-index: -1;
+  display: block;
+  pointer-events: none;
+}
+.v-card .tc-rays i {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 3px;
+  background: var(--ink);
+  transform-origin: center;
+  opacity: 0;
+}
+.v-card .tc-rays i:nth-child(1) { --r: -17deg; --d: 0s; }
+.v-card .tc-rays i:nth-child(2) { --r: 0deg; --d: .06s; }
+.v-card .tc-rays i:nth-child(3) { --r: 17deg; --d: .12s; }
+
+/* ── 5★ foil ───────────────────────────────── */
+.v-card .tc-foil { display: none; }
+.v-card.is-star-5 .tc-foil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  overflow: hidden;
+  border-radius: 9px;
+  pointer-events: none;
+}
+.v-card .tc-foil::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 240%;
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 56%,
+    rgba(255, 201, 74, .5) 68%,
+    rgba(255, 255, 255, .85) 73%,
+    rgba(255, 201, 74, .4) 79%,
+    transparent 87%
+  );
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+/* ── 5★ particle ring ──────────────────────── */
+.v-card .tc-ring { display: none; }
+.v-card.is-star-5 .tc-ring {
+  position: absolute;
+  inset: -7px;
+  display: block;
+  padding: 2px;
+  border-radius: 18px;
+  pointer-events: none;
+  background: repeating-conic-gradient(from 0deg, var(--gold) 0 2deg, transparent 2deg 26deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+/* ── motion ladder is opt-in only ──────────── */
+@media (prefers-reduced-motion: no-preference) {
+  /* 2★ and up: idle breath, 3s, 0 → -1.5px */
+  .v-card.is-own.is-star-2 .tc-frame.is-on svg,
+  .v-card.is-own.is-star-3 .tc-frame.is-on svg,
+  .v-card.is-own.is-star-4 .tc-frame.is-on svg,
+  .v-card.is-own.is-star-5 .tc-frame.is-on svg {
+    animation: tc-breath 3s ease-in-out infinite;
+  }
+
+  /* 3★ and up: blink on a 6s keyframe, and a hard-shadow pulse */
+  .v-card.is-own.is-star-3 .tc-frame.is-on svg .pt-eyes,
+  .v-card.is-own.is-star-4 .tc-frame.is-on svg .pt-eyes,
+  .v-card.is-own.is-star-5 .tc-frame.is-on svg .pt-eyes {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: tc-blink 6s linear infinite;
+    animation-delay: var(--tc-delay, 0s);
+  }
+  .v-card.is-own.is-star-3 .tc-surface,
+  .v-card.is-own.is-star-4 .tc-surface {
+    animation: tc-pulse 2.4s ease-in-out infinite;
+  }
+  .v-card.is-own.is-star-5 .tc-surface {
+    animation: tc-pulse 2.4s ease-in-out infinite, tc-summon 1.2s cubic-bezier(.2, 1.3, .4, 1) both;
+  }
+  /* a tap skips the summon and leaves the pulse running */
+  .v-card.is-own.is-star-5.is-tapped .tc-surface {
+    animation: tc-pulse 2.4s ease-in-out infinite;
+  }
+
+  /* 4★ and up: rays come out once, the name stamps in */
+  .v-card.is-own .tc-rays i {
+    animation: tc-ray .55s cubic-bezier(.2, .8, .3, 1) both;
+    animation-delay: var(--d, 0s);
+  }
+  .v-card.is-own.is-star-4 .tc-name,
+  .v-card.is-own.is-star-5 .tc-name {
+    animation: tc-stamp .45s cubic-bezier(.2, 1.6, .4, 1) .1s both;
+  }
+
+  /* 5★: the foil sweep and the particle ring */
+  .v-card.is-own.is-star-5 .tc-foil::before {
+    animation: tc-foil 8s linear infinite;
+  }
+  .v-card.is-own.is-star-5 .tc-ring {
+    animation: tc-ring 3s ease-in-out infinite;
+  }
+}
+
+@keyframes tc-breath {
+  50% { transform: translateY(-1.5px); }
+}
+@keyframes tc-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(.12); }
+}
+@keyframes tc-pulse {
+  50% { box-shadow: 5px 5px 0 var(--gold); }
+}
+@keyframes tc-summon {
+  0% { opacity: 0; transform: scale(.86) rotate(-2deg); }
+  60% { opacity: 1; transform: scale(1.03) rotate(.5deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes tc-stamp {
+  0% { opacity: 0; transform: scale(1.35) rotate(-2deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes tc-ray {
+  0% { opacity: 0; transform: scaleX(.2) rotate(var(--r, 0deg)); }
+  100% { opacity: 1; transform: scaleX(1) rotate(var(--r, 0deg)); }
+}
+@keyframes tc-foil {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@keyframes tc-ring {
+  50% { opacity: .45; }
+}

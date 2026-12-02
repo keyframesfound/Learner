@@ -216,6 +216,39 @@ export async function addBlock(lessonId: string, kind: "prose" | "mcq", payload:
   return rows[0].id as string;
 }
 
+/** bulk insert, one transaction: a half-imported chapter is worse than none */
+export async function importMcqBlocks(
+  lessonId: string,
+  items: { level: string; payload: Record<string, unknown> }[],
+) {
+  if (items.length === 0) return 0;
+  const client = await pool.connect();
+  try {
+    await client.query("begin");
+    const { rows } = await client.query(
+      "select coalesce(max(ord), 0) as ord from blocks where lesson_id = $1",
+      [lessonId],
+    );
+    let ord = Number(rows[0]?.ord ?? 0);
+    for (const item of items) {
+      ord += 1;
+      await client.query(
+        `insert into blocks (lesson_id, kind, level, ord, payload)
+         values ($1, 'mcq', $2::item_level, $3, $4)`,
+        [lessonId, item.level, ord, JSON.stringify(item.payload)],
+      );
+    }
+    await client.query("update lessons set updated_at = now() where id = $1", [lessonId]);
+    await client.query("commit");
+    return items.length;
+  } catch (error) {
+    await client.query("rollback");
+    throw error;
+  } finally {
+    client.release();
+  }
+}
+
 export async function updateBlock(id: string, payload: Record<string, unknown>) {
   await pool.query("update blocks set payload = $2 where id = $1", [id, JSON.stringify(payload)]);
 }

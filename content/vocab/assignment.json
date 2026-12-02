@@ -1,0 +1,36 @@
+{
+  "slug": "assignment",
+  "module": "ict.e2c",
+  "words": [
+    {
+      "word": "assignment",
+      "meaning": "賦值",
+      "example": "Assignment gives a name to a value."
+    },
+    {
+      "word": "rebinding",
+      "meaning": "重新綁定",
+      "example": "Rebinding makes the same name point at a new object."
+    },
+    {
+      "word": "point to",
+      "meaning": "指向",
+      "example": "After b = a, both names point to the same list."
+    },
+    {
+      "word": "mutation",
+      "meaning": "變更",
+      "example": "Mutation changes the list without creating a new one."
+    },
+    {
+      "word": "alias",
+      "meaning": "別名",
+      "example": "An alias is a second name for the same object."
+    },
+    {
+      "word": "arithmetic",
+      "meaning": "算術",
+      "example": "The arithmetic in x + 1 produces a new value."
+    }
+  ]
+}

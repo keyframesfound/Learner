@@ -1,0 +1,36 @@
+{
+  "slug": "resistance-and-resistors-8-4",
+  "module": "sci.f2",
+  "words": [
+    {
+      "word": "resistance",
+      "meaning": "電阻",
+      "example": "Copper has a low resistance, so charges pass through it easily."
+    },
+    {
+      "word": "ohm",
+      "meaning": "歐姆",
+      "example": "The ohm is the unit of resistance, named after Georg Ohm."
+    },
+    {
+      "word": "resistor",
+      "meaning": "電阻器",
+      "example": "A resistor keeps the current in an appliance at a safe size."
+    },
+    {
+      "word": "polarity",
+      "meaning": "極性",
+      "example": "A resistor has no polarity, so you can connect it either way."
+    },
+    {
+      "word": "rheostat",
+      "meaning": "滑動變阻器",
+      "example": "Moving the contact on a rheostat changes the resistance."
+    },
+    {
+      "word": "conductor",
+      "meaning": "導體",
+      "example": "Copper is a good conductor, so it has a low resistance."
+    }
+  ]
+}

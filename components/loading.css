@@ -1,0 +1,385 @@
+/* loading — the campus as a plan, for the cold-start gap.
+   Every selector is scoped under .v-loading so nothing can leak into a screen. */
+
+.v-loading {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100dvh;
+  padding: 18px 16px calc(84px + env(safe-area-inset-bottom, 0px));
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.v-loading .vl-shell {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 2.4vw, 22px);
+  width: 100%;
+  max-width: 660px;
+  min-width: 0;
+}
+
+/* ── masthead ──────────────────────────────────────────────── */
+.v-loading .vl-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding-bottom: 9px;
+  border-bottom: 3px solid var(--ink);
+}
+.v-loading .vl-kicker {
+  display: block;
+  margin-bottom: 5px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.v-loading .vl-word {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 6.8vw, 42px);
+  line-height: .9;
+  letter-spacing: -1.4px;
+}
+.v-loading .vl-badge {
+  flex: none;
+  margin-bottom: 2px;
+  padding: 4px 8px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: var(--lime);
+  box-shadow: 2px 2px 0 var(--ink);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+/* ── the plan plate ────────────────────────────────────────── */
+.v-loading .vl-scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: linear-gradient(158deg, #EFF3E2 0%, #E9EEDA 46%, #E1E8CC 100%);
+  box-shadow: 6px 6px 0 var(--ink);
+  isolation: isolate;
+}
+
+.v-loading .vl-plan {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* walks and steps, below the roofs */
+.v-loading .vl-walk {
+  fill: none;
+  stroke: #BCC0A6;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.v-loading .vl-steps {
+  fill: none;
+  stroke: #BCC0A6;
+  stroke-width: 2.4;
+  stroke-linecap: butt;
+  stroke-dasharray: 2.6 2.2;
+}
+
+/* roofs, from above — one soft shadow for the whole built cluster */
+.v-loading .vl-roofs {
+  filter: drop-shadow(1.8px 2.4px 0 rgba(17, 17, 17, .13));
+}
+.v-loading .vl-roof {
+  stroke: var(--ink);
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  fill: #fff;
+}
+.v-loading .vl-roof.main { fill: #FCF8E9; }
+.v-loading .vl-roof.chapel { fill: #FFE6A6; }
+.v-loading .vl-roof.hall { fill: #D6E3FF; }
+.v-loading .vl-roof.new { fill: #E7FFA3; }
+.v-loading .vl-roof.res { fill: #EFE8D6; }
+
+.v-loading .vl-field {
+  stroke: var(--ink);
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  fill: #D9E8B8;
+}
+.v-loading .vl-field-inner {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+  opacity: .45;
+}
+.v-loading .vl-field-lines {
+  fill: none;
+  stroke: #FFFFFF;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: .85;
+}
+
+/* terrace lines: the college is cut into the hillside */
+.v-loading .vl-contours {
+  fill: none;
+  stroke: #A8B487;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: .55;
+}
+
+.v-loading .vl-tree-canopy { fill: #CFE89A; stroke: var(--ink); stroke-width: .9; }
+.v-loading .vl-tree-light { fill: #E9F9C6; opacity: .9; }
+.v-loading .vl-tree-shadow { fill: rgba(17, 17, 17, .12); }
+
+/* the line each runner is following */
+.v-loading .vl-routes {
+  fill: none;
+  stroke: #6E7A52;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 3 5;
+  opacity: .75;
+}
+.v-loading .vl-route {
+  animation: vl-march 1.1s linear infinite;
+}
+.v-loading .vl-route.r2 { animation-duration: 1.35s; }
+.v-loading .vl-route.r3 { animation-duration: .9s; }
+.v-loading .vl-route.r4 { animation-duration: 1.5s; }
+
+@keyframes vl-march {
+  to { stroke-dashoffset: -8; }
+}
+
+/* ── the runners ───────────────────────────────────────────── */
+/* no radii, no anti-aliased curves: the sprite is drawn on a half-unit grid and
+   has to look drawn, not rendered. one hairline outline holds it together */
+.v-loading .vl-fig { shape-rendering: crispEdges; }
+.v-loading .vl-fig > * {
+  stroke: var(--ink);
+  stroke-width: .26;
+  paint-order: stroke;
+}
+.v-loading .vl-fig-shadow { fill: rgba(17, 17, 17, .16); stroke: none; }
+.v-loading .vl-fig-torso,
+.v-loading .vl-fig-sleeve { fill: var(--vl-tone, var(--lime)); }
+.v-loading .vl-fig-hair { fill: #1C1C1C; }
+.v-loading .vl-fig-fringe { fill: #1C1C1C; stroke: none; }
+.v-loading .vl-fig-hair-light { fill: #3B3B34; stroke: none; }
+.v-loading .vl-fig-eye { fill: #1C1C1C; stroke: none; }
+.v-loading .vl-fig-shade { fill: rgba(17, 17, 17, .12); stroke: none; }
+.v-loading .vl-fig-face,
+.v-loading .vl-fig-hand,
+.v-loading .vl-fig-leg-skin { fill: #F2C9A0; }
+.v-loading .vl-fig-shorts,
+.v-loading .vl-fig-shoe { fill: #26261F; }
+
+.v-loading .vl-mover.r1 { --vl-tone: var(--lime); }
+.v-loading .vl-mover.r2 { --vl-tone: var(--orange); }
+.v-loading .vl-mover.r3 { --vl-tone: var(--blue); }
+.v-loading .vl-mover.r4 { --vl-tone: var(--gold); }
+
+/* four frames, hard-switched. legs and arms snap between poses instead of
+   sliding, which is the difference between a sprite and a wiggle; the arm on
+   one side swings with the leg on the other */
+.v-loading .vl-fig-leg,
+.v-loading .vl-fig-arm { animation: vl-gait .52s steps(1, end) infinite; }
+.v-loading .vl-fig-leg.b,
+.v-loading .vl-fig-arm.a { animation-delay: -.26s; }
+
+/* still air: swap the movers for four runners standing on the walks */
+.v-loading .vl-parked { display: none; }
+.v-loading .vl-parked > g:nth-child(1) { --vl-tone: var(--lime); }
+.v-loading .vl-parked > g:nth-child(2) { --vl-tone: var(--orange); }
+.v-loading .vl-parked > g:nth-child(3) { --vl-tone: var(--blue); }
+.v-loading .vl-parked > g:nth-child(4) { --vl-tone: var(--gold); }
+
+@keyframes vl-gait {
+  0%   { transform: translateY(1.1px); }
+  25%  { transform: translateY(0px); }
+  50%  { transform: translateY(-1.1px); }
+  75%  { transform: translateY(0px); }
+  100% { transform: translateY(1.1px); }
+}
+
+/* ── plate furniture ───────────────────────────────────────── */
+.v-loading .vl-place {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 9;
+  padding: 3px 7px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 2px 2px 0 var(--ink);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* true north leans left: the plan is rotated so the main corridor runs level */
+.v-loading .vl-north {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  z-index: 9;
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  line-height: 1;
+}
+.v-loading .vl-north i {
+  position: relative;
+  display: block;
+  width: 2px;
+  height: 18px;
+  background: var(--ink);
+  transform: rotate(-34deg);
+}
+.v-loading .vl-north i::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: -3.5px;
+  border-left: 4.5px solid transparent;
+  border-right: 4.5px solid transparent;
+  border-bottom: 8px solid var(--ink);
+}
+
+.v-loading .vl-tag {
+  position: absolute;
+  z-index: 8;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-mono);
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  white-space: nowrap;
+  text-shadow: 0 0 2px #FFFDF5, 0 0 3px #FFFDF5, 0 0 4px #FFFDF5, 0 0 3px #E9EEDA;
+  pointer-events: none;
+}
+
+/* ── status + shard bar ────────────────────────────────────── */
+.v-loading .vl-foot {
+  display: grid;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+}
+.v-loading .vl-status {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.v-loading .vl-loading {
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.v-loading .vl-say {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--ink-2);
+}
+.v-loading .vl-bar {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 3px;
+  width: 100%;
+  height: 14px;
+}
+.v-loading .vl-bar i {
+  display: block;
+  min-width: 0;
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  background: transparent;
+  animation: vload-shard .01s steps(1, end) both;
+}
+.v-loading .vl-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+@keyframes vload-shard {
+  to { background: var(--ink); }
+}
+
+/* ── wide screens: a stage, not a stretched phone ──────────── */
+@media (min-width: 900px) {
+  .v-loading { padding: 30px; }
+  .v-loading .vl-shell { gap: 26px; max-width: 700px; }
+}
+
+/* ── still air: park the runners and light a fixed run of shards ─ */
+@media (prefers-reduced-motion: reduce) {
+  .v-loading .vl-mover { display: none; }
+  .v-loading .vl-parked { display: inline; }
+  .v-loading .vl-route { animation: none; }
+  .v-loading .vl-fig-arm,
+  .v-loading .vl-fig-leg { animation: none; }
+  .v-loading .vl-bar i { animation: none; }
+  .v-loading .vl-bar i:nth-child(-n+9) { background: var(--ink); }
+}
+
+/* first paint of a session: the loading screen, then it fades even without JS */
+.startup-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  animation: veil-out .55s ease 3s forwards;
+}
+@keyframes veil-out {
+  to { opacity: 0; visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .startup-veil { animation-duration: .01s; animation-delay: 3s; }
+}

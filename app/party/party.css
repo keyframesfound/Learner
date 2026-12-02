@@ -265,3 +265,124 @@ body:has(.v-party) .tabbar { display: none; }
     transition: none !important;
   }
 }
+
+
+/* ── lobby: the raid poster ──────────────────── */
+.pg {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+}
+.pg .pg-hero {
+  position: relative;
+  margin: 14px 16px 0;
+  padding: 18px 18px 16px;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: linear-gradient(180deg, #FBF7EA 0%, #F1EDDC 100%);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.pg .pg-hero-sun {
+  position: absolute;
+  right: -34px;
+  top: -44px;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: var(--lime);
+  border: 3px solid var(--ink);
+}
+.pg .pg-hero-sun::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-image: radial-gradient(rgba(17, 17, 17, .18) 1.3px, transparent 1.5px);
+  background-size: 9px 9px;
+  -webkit-mask-image: linear-gradient(215deg, #000 0 46%, transparent 74%);
+  mask-image: linear-gradient(215deg, #000 0 46%, transparent 74%);
+}
+.pg .pg-hero-title {
+  position: relative;
+  display: block;
+  max-width: 62%;
+  font-family: var(--font-display);
+  font-size: clamp(25px, 6.4vw, 34px);
+  line-height: .98;
+  letter-spacing: -1.2px;
+}
+.pg .pg-hero-sub {
+  position: relative;
+  display: block;
+  margin-top: 9px;
+  max-width: 60%;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.pg .pg-chips { position: relative; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+.pg .pg-chips span {
+  display: grid;
+  gap: 1px;
+  padding: 5px 10px;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.pg .pg-chips i {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.pg .pg-chips b {
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: -.2px;
+}
+.pg .pg-steps {
+  display: flex;
+  gap: 8px;
+  margin: 16px 16px 0;
+  padding: 0;
+  list-style: none;
+}
+.pg .pg-steps li {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 8px 9px;
+  border: 2px dashed var(--ink-3);
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.pg .pg-steps b {
+  flex: 0 0 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+.pg .pg-steps span { min-width: 0; line-height: 1.25; }
+
+@media (min-width: 720px) {
+  .pg .pg-hero { margin: 22px 24px 0; padding: 26px 28px 22px; }
+  .pg .pg-hero-sun { width: 240px; height: 240px; right: -50px; top: -74px; }
+  .pg .pg-hero-sub { font-size: 13px; max-width: 54%; }
+  .pg .pg-steps { margin: 18px 24px 0; }
+  .pg .pg-steps li { font-size: 12px; padding: 10px 12px; }
+}

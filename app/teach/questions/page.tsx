@@ -14,6 +14,7 @@ import {
 } from "@/app/teach/data";
 import ChapterSelect from "@/components/teach/ChapterSelect";
 import QuestionEditor, { type EditorOption } from "@/components/teach/QuestionEditor";
+import ImportQuestions from "@/components/teach/ImportQuestions";
 
 type Params = { c?: string; l?: string; q?: string };
 
@@ -147,6 +148,10 @@ export default async function QuestionsPage({ searchParams }: { searchParams: Pr
             </span>
           ) : null}
         </div>
+
+        {selectedLesson ? (
+          <ImportQuestions lessonId={selectedLesson.id} lessonTitle={selectedLesson.title} />
+        ) : null}
 
         <div className="qwrap">
           <div className="qlist">

@@ -1,0 +1,36 @@
+{
+  "slug": "carbon-dioxide-balance-in-nature-7-6",
+  "module": "sci.f2",
+  "words": [
+    {
+      "word": "fossil fuel",
+      "meaning": "化石燃料",
+      "example": "Burning fossil fuels in power stations releases carbon dioxide."
+    },
+    {
+      "word": "greenhouse gas",
+      "meaning": "溫室氣體",
+      "example": "Carbon dioxide and methane are both greenhouse gases."
+    },
+    {
+      "word": "greenhouse effect",
+      "meaning": "溫室效應",
+      "example": "The greenhouse effect keeps the Earth warm enough for life."
+    },
+    {
+      "word": "global warming",
+      "meaning": "全球暖化",
+      "example": "Extra carbon dioxide strengthens the greenhouse effect and causes global warming."
+    },
+    {
+      "word": "climate change",
+      "meaning": "氣候變化",
+      "example": "Global warming may bring climate change such as rising sea levels."
+    },
+    {
+      "word": "methane",
+      "meaning": "甲烷",
+      "example": "Methane is released when cattle and sheep digest food."
+    }
+  ]
+}

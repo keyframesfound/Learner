@@ -1,0 +1,36 @@
+{
+  "slug": "air-composition-and-tests-7-1",
+  "module": "sci.f2",
+  "words": [
+    {
+      "word": "mixture",
+      "meaning": "混合物",
+      "example": "Air is a mixture of gases, not a compound."
+    },
+    {
+      "word": "nitrogen",
+      "meaning": "氮氣",
+      "example": "Nitrogen makes up about 78% of the air."
+    },
+    {
+      "word": "oxygen",
+      "meaning": "氧氣",
+      "example": "Oxygen relights a glowing splint and supports burning."
+    },
+    {
+      "word": "carbon dioxide",
+      "meaning": "二氧化碳",
+      "example": "Carbon dioxide turns lime water from colourless to milky."
+    },
+    {
+      "word": "noble gas",
+      "meaning": "惰性氣體",
+      "example": "Argon and neon are noble gases found in small amounts."
+    },
+    {
+      "word": "lime water",
+      "meaning": "石灰水",
+      "example": "Lime water turns milky in the presence of carbon dioxide."
+    }
+  ]
+}

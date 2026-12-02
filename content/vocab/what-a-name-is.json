@@ -1,0 +1,36 @@
+{
+  "slug": "what-a-name-is",
+  "module": "ict.e2c",
+  "words": [
+    {
+      "word": "name",
+      "meaning": "名稱",
+      "example": "A name is a label that points at an object."
+    },
+    {
+      "word": "binding",
+      "meaning": "綁定",
+      "example": "The binding tells you which object the name points at."
+    },
+    {
+      "word": "value",
+      "meaning": "值",
+      "example": "The value of the number is stored inside the object."
+    },
+    {
+      "word": "object",
+      "meaning": "物件",
+      "example": "Every object has a type and a value."
+    },
+    {
+      "word": "reference",
+      "meaning": "參照",
+      "example": "A reference lets two names share one object."
+    },
+    {
+      "word": "variable",
+      "meaning": "變數",
+      "example": "A variable is a name bound to a value."
+    }
+  ]
+}

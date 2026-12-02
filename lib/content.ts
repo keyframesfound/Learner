@@ -19,6 +19,8 @@ export type Subject = {
 export const subjects: Subject[] = [
   { id: "ict", name: "ICT", colour: "#2D5BFF",
     d: "M2.6 4h18.8v12.4H2.6zM10 16.4h4v2.4h-4zM6.6 18.8h10.8v2.2H6.6z" },
+  { id: "science", name: "Science", colour: "#0F7A35",
+    d: "M12 2.6a6.4 6.4 0 0 0-3.6 11.7v2.3h7.2v-2.3A6.4 6.4 0 0 0 12 2.6zM9.4 17.8h5.2v1.6H9.4zM10.2 20.4h3.6v1.4h-3.6z" },
   { id: "physics", name: "Physics", colour: "#7C4DFF",
     d: "M13.6 2.4 5.2 13.6h4.9L9.2 21.6 18.8 9.9h-5.3z" },
   { id: "biology", name: "Biology", colour: "#17A34A",

@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import TabBar from "@/components/TabBar";
+import StartupVeil from "@/components/StartupVeil";
+import { collectionFor } from "@/lib/economy";
 import { getStats, viewer } from "@/lib/repo";
 
 const DESCRIPTION =
@@ -41,7 +43,15 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   /* the tab bar's badge is the streak, so it needs the signed-in member */
   const v = await viewer();
-  const streak = v ? (await getStats(v.id)).streak : 0;
+  const [streak, craftable] = v
+    ? await Promise.all([
+        getStats(v.id).then((s) => s.streak),
+        /* a cards query must never take a page down with it */
+        collectionFor(v.id)
+          .then((c) => c.cards.filter((card) => card.craftable).length)
+          .catch(() => 0),
+      ])
+    : [0, 0];
   return (
     <html lang="en-HK">
       <head>
@@ -53,8 +63,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         />
       </head>
       <body>
+        <StartupVeil />
         <div className="app"><main className="page">{children}</main></div>
-        <TabBar badge={streak} />
+        <TabBar badge={streak} craftable={craftable} />
       </body>
     </html>
   );

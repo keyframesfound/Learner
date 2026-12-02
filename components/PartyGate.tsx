@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { PartyView } from "@/lib/party";
 import { ROBOT_SVG } from "@/lib/sprites";
+import { portraitSvg } from "@/lib/portrait";
 
 const API = "/learner/api/party";
 const SEATS = 5;
@@ -183,13 +184,27 @@ export default function PartyGate() {
 
   if (mode === "choose") {
     return (
-      <>
+      <div className="pg">
         <div className="hd">
           <div>
             <h1>Boss battle</h1>
             <div className="mod" style={{ marginTop: 4 }}>5 players · 30s a question · 4 lives</div>
           </div>
           <span className="streak">Unit 1 · Mr Eric Chan</span>
+        </div>
+
+        <div className="pg-hero">
+          <span className="pg-hero-sun" aria-hidden="true" />
+          <b className="pg-hero-title">Raid the faculty</b>
+          <span className="pg-hero-sub">
+            Answer together, break the boss, collect shards. Every teacher you beat is a card.
+          </span>
+          <div className="pg-chips">
+            <span><i>Seats</i><b>5</b></span>
+            <span><i>Seconds</i><b>30</b></span>
+            <span><i>Lives</i><b>4</b></span>
+            <span><i>Boss HP</i><b>10</b></span>
+          </div>
         </div>
 
         <div className="party-grid">
@@ -238,10 +253,16 @@ export default function PartyGate() {
           </div>
         )}
 
+        <ol className="pg-steps">
+          <li><b>1</b><span>Create</span></li>
+          <li><b>2</b><span>Share the code</span></li>
+          <li><b>3</b><span>Break the boss</span></li>
+        </ol>
+
         <div className="party-note">
           Five seats, one question each, thirty seconds a round. The host starts the raid.
         </div>
-      </>
+      </div>
     );
   }
 
@@ -319,10 +340,24 @@ export default function PartyGate() {
       </div>
 
       <div className="preview">
-        <div dangerouslySetInnerHTML={{ __html: ROBOT_SVG }} />
+        <div
+          dangerouslySetInnerHTML={{
+            __html: view.boss ? portraitSvg(view.boss.portrait, { pose: 1 }) : ROBOT_SVG,
+          }}
+        />
         <div>
-          <h1>Segfault</h1>
-          <span>Boss · level 3 · 12,000 HP</span>
+          <h1
+            style={
+              view.boss
+                ? { fontFamily: '"Noto Sans TC", "PingFang HK", "Microsoft JhengHei", var(--font-display), sans-serif' }
+                : undefined
+            }
+          >
+            {view.boss?.name ?? "Segfault"}
+          </h1>
+          <span>
+            {view.boss ? `Teacher · ★${view.boss.star} rarity` : "Boss · level 3 · 12,000 HP"}
+          </span>
         </div>
       </div>
 

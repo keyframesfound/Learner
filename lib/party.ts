@@ -1,6 +1,7 @@
 import type { PoolClient } from "pg";
 import { pool } from "./db";
 import { makeCode } from "./repo";
+import { awardRaid, UNLOCK_BOSS, UNLOCK_SHARDS } from "./economy";
 
 const DEFAULT_MODULE = "ict.e2c";
 const MAX_PLAYERS = 5;
@@ -35,6 +36,24 @@ export type PartyView = {
   ended: boolean;
   /** true when the signed-in player created this party */
   host: boolean;
+  /** the teacher this raid is against: data, not a hardcoded sprite */
+  boss: {
+    id: string;
+    name: string;
+    star: 1 | 2 | 3 | 4 | 5;
+    portrait: Record<string, unknown>;
+    quip: string;
+  } | null;
+  /** when the raid is done: the shards this player earned, and their balance */
+  payout: {
+    shards: number;
+    balance: number;
+    /**
+     * the boss track: one shard per win, three of them unlock 電腦陳. Present on
+     * every finished raid so the end screen can say where the player stands.
+     */
+    unlock: { earned: boolean; have: number; need: number; boss: string; owned: boolean } | null;
+  } | null;
   /** the round that settled most recently, so clients can show the answer */
   previous: {
     round: number;
@@ -54,11 +73,20 @@ type PartyRow = {
   code: string;
   host_id: string;
   module_id: string | null;
+  boss_teacher_id: string | null;
   status: "lobby" | "live" | "done";
   round: number;
   round_started: Date | null;
   question_ids: string[];
   db_now: Date;
+};
+
+type TeacherRow = {
+  id: string;
+  name: string;
+  star: number;
+  portrait: Record<string, unknown>;
+  quip: string;
 };
 
 type PlayerRow = { user_id: string; lives: number; score: number; name: string };
@@ -74,7 +102,7 @@ function normaliseCode(raw: string) {
 
 async function lockParty(client: PoolClient, code: string): Promise<PartyRow | null> {
   const { rows } = await client.query<PartyRow>(
-    `select id, code, host_id, module_id, status, round, round_started, question_ids, now() as db_now
+    `select id, code, host_id, module_id, boss_teacher_id, status, round, round_started, question_ids, now() as db_now
        from parties where code = $1 for update`,
     [code],
   );
@@ -185,19 +213,57 @@ async function settle(
   return { status, round, started: rows[0]?.round_started ?? null };
 }
 
+/**
+ * The teacher a raid is against: module match first, then the module's track,
+ * then any active colleague. Consent is a hard filter (docs/GAME-LOOP.md §5).
+ */
+async function pickBossId(moduleId: string): Promise<string | null> {
+  const { rows } = await pool.query<{ id: string }>(
+    `select t.id
+       from teachers t
+       left join modules m on m.id = t.module_id
+      where t.consent = true and t.status = 'active'
+      order by (t.module_id = $1) desc nulls last,
+               (t.track_id = (select track_id from modules where id = $1)) desc nulls last,
+               t.ord, t.star, t.id
+      limit 1`,
+    [moduleId],
+  );
+  return rows[0]?.id ?? null;
+}
+
+async function loadBoss(client: PoolClient, id: string | null): Promise<PartyView["boss"]> {
+  if (!id) return null;
+  const { rows } = await client.query<TeacherRow>(
+    "select id, name, star, portrait, quip from teachers where id = $1",
+    [id],
+  );
+  const t = rows[0];
+  if (!t) return null;
+  const star = Math.min(5, Math.max(1, Math.trunc(Number(t.star))));
+  return {
+    id: t.id,
+    name: t.name,
+    star: star as 1 | 2 | 3 | 4 | 5,
+    portrait: t.portrait ?? {},
+    quip: t.quip ?? "",
+  };
+}
+
 /** Create a party and seat the host. */
 export async function createParty(userId: string, moduleId?: string): Promise<PartyResult> {
   const module = (moduleId ?? "").trim() || DEFAULT_MODULE;
   const { rows: mods } = await pool.query<{ id: string }>("select id from modules where id = $1", [module]);
   if (!mods[0]) return fail("That module does not exist.", 400);
+  const bossId = await pickBossId(module);
 
   for (let attempt = 0; attempt < 8; attempt++) {
     const code = makeCode(6);
     const { rows } = await pool.query<{ id: string }>(
-      `insert into parties (code, host_id, module_id) values ($1, $2, $3)
+      `insert into parties (code, host_id, module_id, boss_teacher_id) values ($1, $2, $3, $4)
        on conflict (code) do nothing
        returning id`,
-      [code, userId, module],
+      [code, userId, module, bossId],
     );
     const id = rows[0]?.id;
     if (!id) continue;
@@ -287,6 +353,11 @@ export async function stateFor(userId: string, rawCode: string): Promise<PartyRe
     }
 
     const { status, round, started } = await settle(client, party, players);
+    /* settle() can reach 'done' on many polls, so the payout is written here and
+       relies on the ledger's unique indexes for idempotency, not on a read */
+    if (status === "done" && party.boss_teacher_id && party.question_ids.length > 0) {
+      await awardRaid(client, { partyId: party.id, teacherId: party.boss_teacher_id });
+    }
     const total = party.question_ids.length;
     const live = status === "live";
 
@@ -320,6 +391,45 @@ export async function stateFor(userId: string, rawCode: string): Promise<PartyRe
       return fail("You are not in this party.", 403);
     }
 
+    const boss = await loadBoss(client, party.boss_teacher_id);
+    let payout: PartyView["payout"] = null;
+    if (status === "done" && party.boss_teacher_id) {
+      const { rows: paid } = await client.query<{ shards: number; balance: number }>(
+        `select coalesce(sum(delta) filter (where party_id = $1), 0)::int as shards,
+                coalesce(sum(delta), 0)::int as balance
+           from shard_ledger
+          where user_id = $2 and teacher_id = $3`,
+        [party.id, userId, party.boss_teacher_id],
+      );
+      const { rows: track } = await client.query<{
+        have: number;
+        earned: boolean;
+        boss: string | null;
+        owned: boolean;
+      }>(
+        `select
+           (select coalesce(sum(delta), 0)::int from shard_ledger
+             where user_id = $1 and teacher_id = $3 and reason = 'unlock') as have,
+           exists(select 1 from shard_ledger
+             where user_id = $1 and teacher_id = $3 and reason = 'unlock' and party_id = $2) as earned,
+           (select name from teachers where id = $3) as boss,
+           exists(select 1 from cards where user_id = $1 and teacher_id = $3) as owned`,
+        [userId, party.id, UNLOCK_BOSS],
+      );
+      const have = Math.min(Number(track[0]?.have ?? 0), UNLOCK_SHARDS);
+      payout = {
+        shards: Number(paid[0]?.shards ?? 0),
+        balance: Number(paid[0]?.balance ?? 0),
+        unlock: {
+          earned: track[0]?.earned === true,
+          have,
+          need: UNLOCK_SHARDS,
+          boss: track[0]?.boss ?? "電腦陳",
+          owned: track[0]?.owned === true,
+        },
+      };
+    }
+
     const view: PartyView = {
       code: party.code,
       status,
@@ -346,6 +456,8 @@ export async function stateFor(userId: string, rawCode: string): Promise<PartyRe
       },
       ended: status === "done",
       host: party.host_id === userId,
+      boss,
+      payout,
       previous,
     };
 

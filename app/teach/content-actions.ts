@@ -56,6 +56,9 @@ async function lessonRecord(lessonId: string): Promise<LessonRecord | null> {
 function revalidate() {
   revalidatePath("/teach/curriculum");
   revalidatePath("/teach/questions");
+  /* a chapter that just became hidden must leave the student path at once */
+  revalidatePath("/drill");
+  revalidatePath("/drill/words");
 }
 
 function withParam(path: string, key: string, value: string) {
@@ -220,6 +223,9 @@ export async function setStatusAction(formData: FormData) {
   const lesson = await lessonRecord(lessonId);
   if (!lesson) return;
   if (!(await ownLesson(staff, lessonId))) return;
+
+  /* an archived chapter is retired, not hidden: the switch does not revive it */
+  if (lesson.status === "archived") return;
 
   const status = text(formData, "status") === "published" ? "published" : "draft";
   await updateLesson(lessonId, { status });

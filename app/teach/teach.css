@@ -254,6 +254,47 @@ input.fld,select.fld{height:36px}
   font-weight:700;letter-spacing:.4px;color:var(--red-ink);text-decoration:none;background:none;
   border:0;padding:0;cursor:pointer}
 
+/* ── bulk import ──────────────────────────── */
+.tapp .imp{margin:-4px 0 12px}
+.tapp .imp-bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.tapp .imp-toggle{display:inline-flex;align-items:center;gap:8px;border:2px dashed var(--ink-3);
+  border-radius:8px;background:transparent;color:var(--ink-3);font-family:inherit;
+  font-size:11.5px;font-weight:700;padding:6px 10px;cursor:pointer}
+.tapp .imp-toggle b{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1}
+.tapp .imp-toggle:hover,.tapp .imp-toggle.on{color:var(--ink);border-color:var(--ink);
+  border-style:solid;background:#fff;box-shadow:2px 2px 0 var(--lime)}
+.tapp .imp-note{font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:600;
+  letter-spacing:.3px;color:var(--ink-3)}
+.tapp .imp-spacer{flex:1}
+.tapp .imp-mini{border:2px solid var(--line);border-radius:6px;background:#fff;font-family:inherit;
+  font-size:11px;font-weight:700;color:var(--ink-2);padding:4px 9px;cursor:pointer}
+.tapp .imp-mini:hover{border-color:var(--ink);color:var(--ink)}
+.tapp .imp-panel{margin-top:9px;border:3px solid var(--ink);border-radius:10px;background:#fff;
+  padding:12px 14px 14px;box-shadow:5px 5px 0 var(--line);display:flex;flex-direction:column;gap:9px}
+.tapp .imp-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.tapp .imp-file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.tapp .imp-pick{border:2px solid var(--ink);border-radius:6px;background:#FCFBF6;padding:6px 11px;
+  font-size:11.5px;font-weight:700;cursor:pointer;max-width:260px;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.tapp .imp-pick:hover{background:var(--lime)}
+.tapp .imp-hint{font-size:11px;color:var(--ink-3);line-height:1.5}
+.tapp .imp-text{font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.55;min-height:120px}
+.tapp .imp-text::placeholder{color:var(--ink-3);opacity:.55}
+.tapp .imp-spec{border-top:2px solid var(--line);padding-top:8px}
+.tapp .imp-spec summary{font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700;
+  letter-spacing:.4px;color:var(--ink-3);cursor:pointer}
+.tapp .imp-cols{display:grid;grid-template-columns:1fr 1fr;gap:3px 14px;margin-top:7px;
+  font-size:11px;color:var(--ink-2);line-height:1.5}
+.tapp .imp-cols b{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink)}
+.tapp .imp-actions{display:flex;align-items:center;gap:8px}
+.tapp .imp-result{border-left:4px solid var(--lime);background:#F2F8E0;border-radius:0 6px 6px 0;
+  padding:8px 10px;font-size:11.5px;line-height:1.55}
+.tapp .imp-result.error{border-left-color:var(--red-ink);background:#FBF0EE}
+.tapp .imp-result ul{margin:6px 0 0;padding-left:14px;display:flex;flex-direction:column;gap:3px}
+.tapp .imp-line{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:var(--ink-3)}
+.tapp .imp-more{color:var(--ink-3);font-size:11px}
+@media (max-width:920px){ .tapp .imp-cols{grid-template-columns:1fr} }
+
 /* ── students ─────────────────────────────── */
 .tapp .chead{display:flex;align-items:flex-end;gap:16px}
 .tapp .chead h1 em{font-style:normal;color:var(--ink-3)}
@@ -307,3 +348,36 @@ input.fld,select.fld{height:36px}
   .tapp h1{font-size:27px}
   .tapp .qbar .sel{width:100%;max-width:280px}
 }
+
+/* ── chapter visibility ────────────────────────────────────
+   The switch beside every chapter is what a student's path reads:
+   published = visible, draft = hidden. */
+.tapp .chrow{display:flex;align-items:center}
+.tapp .chrow .ch{flex:1;min-width:0}
+.tapp .chrow .ch .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tapp .chrow.open{background:#FBFAF5}
+.tapp .chvis{margin:0;padding-right:12px;flex:0 0 auto;line-height:0}
+
+.tapp .vis{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 0;border:0;background:none;cursor:pointer;
+  font-family:'Space Grotesk',sans-serif;font-size:11.5px;font-weight:700;color:var(--ink);
+}
+.tapp .vis i{
+  position:relative;display:block;flex:0 0 28px;width:28px;height:16px;
+  border:2px solid var(--ink);border-radius:999px;background:#fff;
+  box-shadow:1px 1px 0 var(--line);
+}
+.tapp .vis i::after{
+  content:"";position:absolute;top:1px;left:1px;width:10px;height:10px;border-radius:50%;
+  background:var(--ink-3);transition:transform .12s ease,background .12s ease;
+}
+.tapp .vis.on i{background:var(--lime)}
+.tapp .vis.on i::after{transform:translateX(12px);background:var(--ink)}
+.tapp .vis:disabled{cursor:not-allowed;opacity:.4}
+.tapp .vis.has-label{
+  height:34px;padding:0 12px 0 9px;border:3px solid var(--ink);border-radius:999px;
+  background:#fff;box-shadow:2px 2px 0 var(--line);
+}
+.tapp .vis.has-label.on{background:var(--lime)}
+.tapp .vis:focus-visible{outline:3px solid var(--blue);outline-offset:2px}

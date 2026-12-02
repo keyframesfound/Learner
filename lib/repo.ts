@@ -52,6 +52,15 @@ export async function ensureUser(s: {
 
 /** The signed-in member, or null. Every page calls this. */
 export async function viewer(): Promise<Viewer | null> {
+  /* local design work: middleware skips the Google round trip when the gate is
+     off, so the screens need an identity too. Never set LEARNER_GATE in prod. */
+  if (process.env.LEARNER_GATE === "off") {
+    try {
+      return await ensureUser({ id: "dev-local", email: "dev@local", name: "Dev Student" });
+    } catch {
+      return null;
+    }
+  }
   const s = await currentUser();
   if (!s) return null;
   try {
@@ -144,6 +153,34 @@ export type PlayerItem = {
   wrongWhy: string;
 };
 
+type RawBlock = {
+  id: string;
+  kind: string;
+  level: string | null;
+  payload: {
+    prompt?: string;
+    code?: unknown;
+    options?: { text?: string; code?: boolean }[];
+    answer?: number;
+    why?: string;
+    wrongWhy?: string;
+  };
+};
+
+/** a drill mcq and a key word carry the same payload shape; only the tag differs */
+function toItem(b: RawBlock, level?: string): PlayerItem {
+  return {
+    id: b.id,
+    level: level ?? LEVEL_LABEL[b.level ?? "recognize"] ?? "Core",
+    prompt: String(b.payload.prompt ?? ""),
+    code: Array.isArray(b.payload.code) ? (b.payload.code as string[]) : undefined,
+    options: (b.payload.options ?? []).map((o) => ({ text: String(o.text ?? ""), code: !!o.code })),
+    answer: Number(b.payload.answer ?? 0),
+    why: String(b.payload.why ?? ""),
+    wrongWhy: String(b.payload.wrongWhy ?? b.payload.why ?? ""),
+  };
+}
+
 const LEVEL_LABEL: Record<string, string> = {
   recognize: "Core",
   recall: "Core",
@@ -178,13 +215,20 @@ export function parseNotes(blocks: { kind: string; payload: Record<string, unkno
   return out;
 }
 
-export async function getLesson(slug: string) {
+/**
+ * A chapter is readable by students only while it is published — that is what the
+ * teacher's "visible to students" switch writes. Staff pass allowHidden so they can
+ * preview a chapter before it goes live.
+ */
+export async function getLesson(slug: string, opts: { allowHidden?: boolean } = {}) {
   const { rows } = await pool.query(
     `select l.id, l.slug, l.title, l.summary, l.minutes, l.module_id, m.code, m.name as module_name
        from lessons l join modules m on m.id = l.module_id
-      where l.slug = $1 and l.status <> 'archived'
+      where l.slug = $1
+        and l.status <> 'archived'
+        and ($2::boolean or l.status = 'published')
       order by (l.status = 'published') desc limit 1`,
-    [slug],
+    [slug, opts.allowHidden === true],
   );
   const lesson = rows[0];
   if (!lesson) return null;
@@ -193,24 +237,50 @@ export async function getLesson(slug: string) {
     "select id, kind, level, payload from blocks where lesson_id = $1 order by ord, created_at",
     [lesson.id],
   );
-  const blocks = allBlocks.filter((b) => b.kind === "mcq");
   const notes = parseNotes(allBlocks);
 
-  const items: PlayerItem[] = blocks.map((b) => ({
-    id: b.id,
-    level: LEVEL_LABEL[b.level ?? "recognize"] ?? "Core",
-    prompt: b.payload.prompt ?? "",
-    code: Array.isArray(b.payload.code) ? b.payload.code : undefined,
-    options: (b.payload.options ?? []).map((o: { text: string; code?: boolean }) => ({
-      text: o.text,
-      code: !!o.code,
-    })),
-    answer: Number(b.payload.answer ?? 0),
-    why: b.payload.why ?? "",
-    wrongWhy: b.payload.wrongWhy ?? b.payload.why ?? "",
-  }));
+  const items: PlayerItem[] = allBlocks.filter((b) => b.kind === "mcq").map((b) => toItem(b));
 
-  return { lesson, items, notes };
+  /* the key-word review is its own kind, so the drill's item list, the lesson
+     completion counts and boss raids — which all read kind = 'mcq' — never see
+     it. It rides the same payload shape and the same attempt log. */
+  const vocab: PlayerItem[] = allBlocks
+    .filter((b) => b.kind === "vocab")
+    .map((b) => toItem(b, "Key word"));
+
+  return { lesson, items, notes, vocab };
+}
+
+export type WordChapter = {
+  moduleId: string;
+  module: string;
+  slug: string;
+  title: string;
+  words: number;
+};
+
+/**
+ * Every published chapter that carries a key-word set, module by module. The
+ * review is deliberately not gated by lesson state: a student who has not
+ * unlocked a chapter may still want its vocabulary before they meet it.
+ */
+export async function getWordIndex(): Promise<WordChapter[]> {
+  const { rows } = await pool.query(
+    `select m.id as module_id, m.name as module, l.slug, l.title, count(b.id)::int as words
+       from lessons l
+       join modules m on m.id = l.module_id
+       join blocks b on b.lesson_id = l.id and b.kind = 'vocab'
+      where l.status = 'published'
+      group by m.id, m.name, m.ord, l.ord, l.created_at, l.slug, l.title
+      order by m.ord, l.ord, l.created_at`,
+  );
+  return rows.map((r) => ({
+    moduleId: String(r.module_id),
+    module: String(r.module),
+    slug: String(r.slug),
+    title: String(r.title),
+    words: Number(r.words),
+  }));
 }
 
 export async function recordAnswer(args: {
@@ -223,20 +293,23 @@ export async function recordAnswer(args: {
   ms: number;
 }) {
   const { userId, lessonId, moduleId, blockId, choice, correct, ms } = args;
+  /* kind and level come off the block itself, so a key-word review is logged as
+     'vocab' and never counts as a drill mcq in the stats */
   await pool.query(
     `insert into attempts (user_id, block_id, lesson_id, module_id, kind, level, correct, marks_awarded, marks_total, rating, answer, ms)
-     values ($1, $2, $3, $4, 'mcq', 'recognize', $5, $6, 1, $7, $8, $9)`,
+     select $1, b.id, $3, $4, b.kind, coalesce(b.level, 'recognize'), $5, $6, 1, $7, $8, $9
+       from blocks b where b.id = $2`,
     [userId, blockId, lessonId, moduleId, correct, correct ? 1 : 0, correct ? 3 : 1, JSON.stringify({ choice }), Math.min(ms, 3_600_000)],
   );
 
   await pool.query(
     `insert into memory_state (user_id, block_id, stability, difficulty, due_at, reps, lapses, state, last_review)
-     values ($1, $2, $3, $4, now() + $5::interval, 1, $6, $7, now())
+     values ($1, $2, $3, $4, now() + $5::interval, 1, $6, $7::memory_phase, now())
      on conflict (user_id, block_id) do update
         set reps = memory_state.reps + 1,
             lapses = memory_state.lapses + case when $8 then 0 else 1 end,
             due_at = now() + $5::interval,
-            state = case when $8 then 'review' else 'relearning' end,
+            state = (case when $8 then 'review' else 'relearning' end)::memory_phase,
             last_review = now(), updated_at = now()`,
     [userId, blockId, correct ? 3 : 1, correct ? 5 : 6, correct ? "3 days" : "10 hours", correct ? 0 : 1, correct ? "review" : "relearning", correct],
   );

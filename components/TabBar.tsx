@@ -17,6 +17,10 @@ const TABS = [
     icon: <path d="M12 3.2l2.6 5.4 6 .9-4.3 4.2 1 6-5.3-2.9-5.3 2.9 1-6L3.4 9.5l6-.9z" />,
   },
   {
+    tab: "cards", href: "/cards", label: "Cards",
+    icon: <><rect x="9.6" y="2.6" width="9.6" height="13.6" rx="2" transform="rotate(9 14.4 9.4)" /><rect x="4.8" y="7.8" width="9.6" height="13.6" rx="2" transform="rotate(-9 9.6 14.6)" /></>,
+  },
+  {
     tab: "board", href: "/board", label: "Board",
     icon: <><path d="M8 4h8v5a4 4 0 0 1-8 0z" /><path d="M8 5H5v2a3 3 0 0 0 3 3M16 5h3v2a3 3 0 0 1-3 3M10 17h4l-1 3h-2z" /></>,
   },
@@ -26,7 +30,7 @@ const TABS = [
   },
 ];
 
-export default function TabBar({ badge = 0 }: { badge?: number }) {
+export default function TabBar({ badge = 0, craftable = 0 }: { badge?: number; craftable?: number }) {
   const path = usePathname() ?? "/";
   if (path.endsWith("/login")) return null;
   /* the teacher portal brings its own rail */
@@ -48,6 +52,7 @@ export default function TabBar({ badge = 0 }: { badge?: number }) {
               strokeLinecap="round" strokeLinejoin="round">{t.icon}</svg>
             <span className="lbl">{t.label}</span>
             {t.tab === "drills" && badge > 0 ? <i className="streak-badge">{badge}</i> : null}
+            {t.tab === "cards" && craftable > 0 ? <i className="streak-badge">{craftable}</i> : null}
           </span>
         </Link>
       ))}

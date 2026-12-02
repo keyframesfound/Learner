@@ -99,6 +99,13 @@
 .v-path .row.lock .txt b{ color:var(--ink-3); }
 
 /* boss battle · star tile, orange shadow */
+/* key words: optional, so it carries the neutral blue rather than the boss orange */
+.v-path .row.words{ box-shadow:7px 7px 0 var(--blue); }
+.v-path .row.words:active{ box-shadow:3px 3px 0 var(--blue); }
+.v-path .row.words .no{
+  background:#fff; border-color:var(--ink); color:var(--ink);
+  font-family:var(--font-mono); font-size:14px; letter-spacing:-.5px;
+}
 .v-path .row.boss{ box-shadow:7px 7px 0 var(--orange); }
 .v-path .row.boss:active{ box-shadow:3px 3px 0 var(--orange); }
 .v-path .row.boss .no{ background:var(--orange); border-color:var(--orange); color:#fff; }

@@ -131,6 +131,15 @@ export default async function Path({
             );
           })}
 
+          <Link href="/drill/words" className="row words">
+            <span className="no">Aa</span>
+            <span className="txt">
+              <b>Key words</b>
+              <span>English → 中文 · every chapter</span>
+            </span>
+            <span className="end" aria-hidden="true">→</span>
+          </Link>
+
           <Link href="/party" className="row boss">
             <span className="no">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

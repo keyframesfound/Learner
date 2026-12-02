@@ -1,0 +1,36 @@
+{
+  "slug": "gas-exchange-in-plants-7-4",
+  "module": "sci.f2",
+  "words": [
+    {
+      "word": "net gas exchange",
+      "meaning": "淨氣體交換",
+      "example": "The net gas exchange of a leaf changes with light intensity."
+    },
+    {
+      "word": "stomata",
+      "meaning": "氣孔",
+      "example": "Stomata open in daylight so carbon dioxide can diffuse in."
+    },
+    {
+      "word": "respire",
+      "meaning": "呼吸",
+      "example": "Green plants respire all the time, even in bright light."
+    },
+    {
+      "word": "uptake",
+      "meaning": "吸收",
+      "example": "In bright light a leaf shows a net uptake of carbon dioxide."
+    },
+    {
+      "word": "release",
+      "meaning": "釋放",
+      "example": "In darkness the leaf shows a net release of carbon dioxide."
+    },
+    {
+      "word": "photosynthesis",
+      "meaning": "光合作用",
+      "example": "Photosynthesis uses carbon dioxide and releases oxygen."
+    }
+  ]
+}

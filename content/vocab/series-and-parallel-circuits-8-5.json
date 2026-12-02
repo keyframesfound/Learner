@@ -1,0 +1,36 @@
+{
+  "slug": "series-and-parallel-circuits-8-5",
+  "module": "sci.f2",
+  "words": [
+    {
+      "word": "series circuit",
+      "meaning": "串聯電路",
+      "example": "In a series circuit there is only one path for the current."
+    },
+    {
+      "word": "parallel circuit",
+      "meaning": "並聯電路",
+      "example": "A parallel circuit splits the current into more than one branch."
+    },
+    {
+      "word": "branch",
+      "meaning": "支路",
+      "example": "Each branch of a parallel circuit gets the full voltage."
+    },
+    {
+      "word": "current",
+      "meaning": "電流",
+      "example": "The current is the same at every point in a series circuit."
+    },
+    {
+      "word": "voltage",
+      "meaning": "電壓",
+      "example": "The voltage across each branch of a parallel circuit is the same."
+    },
+    {
+      "word": "bulb",
+      "meaning": "燈泡",
+      "example": "If one bulb fails in a series circuit, all the bulbs go out."
+    }
+  ]
+}

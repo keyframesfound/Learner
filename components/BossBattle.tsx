@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { HEROES, ROBOT_SVG } from "@/lib/sprites";
+import { portraitSvg } from "@/lib/portrait";
 import type { PartyView } from "@/lib/party";
 import "@/app/party/boss.css";
 
@@ -278,154 +279,159 @@ export default function BossBattle({ code }: { code: string }) {
     !settled && !done && me.alive && !me.answered && pending === null && !!view.question;
 
   const title = survivors === 0 ? "Party down" : bossHp === 0 ? "Boss cleared" : "Raid over";
+  const bossStar = view.boss?.star ?? 1;
+  const track = view.payout?.unlock ?? null;
+  const trackPct = track ? Math.min(100, Math.round((track.have / track.need) * 100)) : 0;
 
   return (
     <div className="v-boss">
-      <div className="vb-top">
-        <Link href="/party" className="vb-x" aria-label="Leave the raid">✕</Link>
-        <span>
-          Boss battle · Round <b>{view.round}</b> · <b>{me.score}</b> correct
-        </span>
-      </div>
-
-      <div className={"vb-arena" + (now - lastHit < 400 ? " vb-shake" : "")}>
-        <div className="vb-status vb-status-boss">
-          <div className="vb-row">
-            <span className="vb-name">Segfault</span>
-            <span className="vb-level">Unit 1 boss</span>
-          </div>
-          <div className="vb-hpline">
-            <div className="vb-pips">
-              {Array.from({ length: PIPS }, (_, i) => (
-                <i key={i} className={"vb-pip" + (i >= bossPips ? " is-gone" : "")} />
-              ))}
-            </div>
-          </div>
-          <div className="vb-num">HP {bossHp} / {BOSS_HP}</div>
+      <header className="vb-hud">
+        <Link href="/party" className="vb-exit" aria-label="Leave the raid">✕</Link>
+        <div className="vb-chip">
+          <i>Round</i>
+          <b>{view.round}<s>/{view.total}</s></b>
         </div>
-
-        <div className="vb-plat vb-plat-boss" />
-        <div className="vb-actor vb-boss-actor">
-          <div
-            key={bossHit}
-            className={"vb-art" + (bossHit > 0 ? " vb-hurt" : "")}
-            dangerouslySetInnerHTML={{ __html: ROBOT_SVG }}
-          />
+        <div className="vb-chip">
+          <i>Correct</i>
+          <b>{me.score}</b>
         </div>
+        <div className="vb-chip vb-chip-wide">
+          <i>Standing</i>
+          <b>{up}<s>/{seats}</s></b>
+        </div>
+        <div className={"vb-clock" + (live && left <= 10000 ? " is-low" : "")}>
+          <span className="vb-clock-track"><i style={{ width: (frac * 100) + "%" }} /></span>
+          <b>{clock}</b>
+        </div>
+      </header>
 
-        <div className="vb-plat vb-plat-party" />
-        <div className="vb-party">
-          {view.players.map((p, i) => {
-            const heroI = heroAt(i);
-            const hit = hits[i] ?? 0;
-            return (
-              <div
-                key={`${p.name}-${i}`}
-                className={"vb-slot" + (p.alive ? "" : " is-down") + (p.you && p.alive ? " is-you" : "")}
-              >
-                {p.you && <span className="vb-hyou">YOU</span>}
-                <span className="vb-hlife">
-                  {Array.from({ length: LIVES }, (_, k) => (
-                    <i key={k} className={k >= p.lives ? "is-off" : undefined} />
+      <section className={"vb-stage" + (now - lastHit < 400 ? " vb-shake" : "")}>
+        <span className="vb-sun" aria-hidden="true" />
+        <svg className="vb-scene" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <g className="vb-hills">
+            <path d="M-30 214 V172 Q70 148 150 168 T270 162 T430 166 V214 Z" />
+            <path d="M-30 214 V192 Q90 176 180 188 T310 184 T430 186 V214 Z" />
+          </g>
+        </svg>
+        <span className="vb-halftone" aria-hidden="true" />
+
+        <div className="vb-arena">
+          <div className="vb-plate">
+              <div className="vb-plate-top">
+                <span className="vb-boss-name">{view.boss?.name ?? "Segfault"}</span>
+                <span className="vb-stars" aria-label={"rarity " + bossStar + " of 5"}>
+                  {Array.from({ length: 5 }, (_, i) => (
+                    <i key={i} className={i < bossStar ? "is-on" : undefined}>★</i>
                   ))}
                 </span>
-                <span className="vb-hname">{firstName(p.name)}</span>
-                <div className="vb-actor">
-                  <div
-                    key={`${i}-${hit}`}
-                    className={"vb-art" + (hit > 0 ? " vb-hurt" : "")}
-                    dangerouslySetInnerHTML={{ __html: heroI.svg }}
-                  />
-                </div>
               </div>
-            );
-          })}
-        </div>
-
-        <div className="vb-status vb-status-party">
-          <div className="vb-row">
-            <span className="vb-name">You · {hero.name}</span>
-            <span className="vb-level">{seats} {seats === 1 ? "seat" : "seats"}</span>
+              <div className="vb-hp">
+                {Array.from({ length: PIPS }, (_, i) => (
+                  <i key={i} className={"vb-pip" + (i >= bossPips ? " is-gone" : "")} />
+                ))}
+              </div>
+              <div className="vb-plate-foot">
+                <span>HP {bossHp}</span>
+                <span>{bossPips} / {PIPS}</span>
+              </div>
           </div>
-          <div className="vb-hpline">
-            <span className="vb-tag">♥</span>
-            <div className="vb-pips">
-              {Array.from({ length: LIVES }, (_, i) => (
-                <i key={i} className={"vb-pip" + (i >= me.lives ? " is-gone" : "")} />
-              ))}
+
+          <div className="vb-ground" aria-hidden="true" />
+          <span className="vb-vs" aria-hidden="true">VS</span>
+
+          <div className="vb-boss-side">
+            <div className="vb-boss-art">
+              <span className="vb-shadow" aria-hidden="true" />
+              <div
+                key={bossHit}
+                className={"vb-art" + (bossHit > 0 ? " vb-hurt" : "")}
+                dangerouslySetInnerHTML={{
+                  __html: view.boss ? portraitSvg(view.boss.portrait, { pose: 1 }) : ROBOT_SVG,
+                }}
+              />
             </div>
           </div>
-          <div className="vb-num">
-            {up} of {seats} up · {me.lives} / {LIVES} lives
+
+          <div className="vb-lane">
+            {view.players.map((p, i) => {
+              const heroI = heroAt(i);
+              const hit = hits[i] ?? 0;
+              return (
+                <div
+                  key={p.name + "-" + i}
+                  className={
+                    "vb-slot" +
+                    (p.alive ? "" : " is-down") +
+                    (p.you && p.alive ? " is-you" : "")
+                  }
+                >
+                  <span className="vb-slot-tag">
+                    {p.you ? "YOU" : firstName(p.name)}
+                  </span>
+                  <span className="vb-hearts">
+                    {Array.from({ length: LIVES }, (_, k) => (
+                      <i key={k} className={k >= p.lives ? "is-off" : undefined} />
+                    ))}
+                  </span>
+                  <div className="vb-hero">
+                    <span className="vb-shadow" aria-hidden="true" />
+                    <div
+                      key={i + "-" + hit}
+                      className={"vb-art" + (hit > 0 ? " vb-hurt" : "")}
+                      dangerouslySetInnerHTML={{ __html: heroI.svg }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
           </div>
+
+          {stickers
+            .filter((s) => now - s.at < 1100)
+            .map((s) => (
+              <span
+                key={s.id}
+                className={"vb-sticker " + (s.side === "boss" ? "vb-sticker-boss" : "vb-sticker-party")}
+              >
+                {s.text}
+              </span>
+            ))}
+
+          {now - lastHit < 350 && <div key={lastHit} className="vb-flash" />}
         </div>
+      </section>
 
-        {stickers
-          .filter((s) => now - s.at < 1100)
-          .map((s) => (
-            <span
-              key={s.id}
-              className={"vb-sticker " + (s.side === "boss" ? "vb-sticker-boss" : "vb-sticker-party")}
-            >
-              {s.text}
-            </span>
-          ))}
-
-        {now - lastHit < 350 && <div key={lastHit} className="vb-flash" />}
-
-        {done && (
-          <div className={"vb-banner" + (survivors === 0 ? " is-down" : "")}>
-            <h2>{title}</h2>
-            <p>
-              Round {view.round} of {view.total} · {survivors} of {seats} still standing
-            </p>
-            <Link href="/party" className="vb-btn">Back to the lobby</Link>
-          </div>
-        )}
-      </div>
-
-      <div className="vb-panel">
-        <div className="vb-dialog">
-          <div className="vb-meta">
-            <span>
-              {settled ? (
-                settled.choice === null ? (
-                  <span>Round {settled.round} settled</span>
-                ) : settled.choice === settled.c ? (
-                  <b className="vb-t">Correct</b>
-                ) : (
-                  <b className="vb-miss">Not quite</b>
-                )
-              ) : !me.alive ? (
-                <span>Spectating · {up} of {seats} still up</span>
+      <section className="vb-play">
+        <div className="vb-ask">
+          <div className="vb-ask-meta">
+            {settled ? (
+              settled.choice === null ? (
+                <span>Round {settled.round} settled</span>
+              ) : settled.choice === settled.c ? (
+                <b className="vb-t">Correct</b>
               ) : (
-                <span>
-                  <b className="vb-t">Round {view.round} of {view.total}</b> · you are {hero.name}
-                </span>
-              )}
-            </span>
-            <b className="vb-clock">{clock}</b>
+                <b className="vb-miss">Not quite</b>
+              )
+            ) : !me.alive ? (
+              <span>Spectating · {up} of {seats} still up</span>
+            ) : (
+              <span>
+                <b>Round {view.round} of {view.total}</b> · you are {hero.name}
+              </span>
+            )}
+            <span className="vb-ask-move">{hero.move}</span>
           </div>
-          <div className="vb-tbar">
-            <i
-              style={{
-                width: `${frac * 100}%`,
-                background: live && left <= 10000 ? "var(--orange)" : "var(--lime)",
-              }}
-            />
-          </div>
+
           {promptMarkup ? (
             <p className="vb-prompt" dangerouslySetInnerHTML={{ __html: promptMarkup }} />
           ) : (
             <p className="vb-say">{done ? "The raid is over." : "Preparing the next question…"}</p>
           )}
+
           {settled && (
             <p className="vb-result">
-              Answer:{" "}
-              <b dangerouslySetInnerHTML={{ __html: settled.a[settled.c] ?? "" }} />
-              {revealLost.length > 0
-                ? ` · ${revealLost.join(", ")} lost a life`
-                : " · nobody lost a life"}
+              Answer: <b dangerouslySetInnerHTML={{ __html: settled.a[settled.c] ?? "" }} />
+              {revealLost.length > 0 ? " · " + revealLost.join(", ") + " lost a life" : ""}
             </p>
           )}
         </div>
@@ -464,9 +470,7 @@ export default function BossBattle({ code }: { code: string }) {
         ) : (
           <div className="vb-spectate">
             <b>You are out</b>
-            <span>
-              The party fights on without you · {up} of {seats} still up
-            </span>
+            <span>The party fights on without you · {up} of {seats} still up</span>
           </div>
         )}
 
@@ -483,7 +487,54 @@ export default function BossBattle({ code }: { code: string }) {
                   ? "Locked in · waiting for the party"
                   : "Tap an answer · 30 seconds a round"}
         </div>
-      </div>
+      </section>
+
+      {done && (
+        <div className="vb-over">
+          <div className={"vb-over-card" + (survivors === 0 ? " is-down" : "")}>
+            <span className="vb-over-tag">
+              {survivors === 0 ? "Defeat" : bossHp === 0 ? "Raid clear" : "Out of rounds"}
+            </span>
+            <h2>{title}</h2>
+            <p className="vb-over-sub">
+              {view.boss?.name ?? "The boss"} · round {view.round} of {view.total}
+            </p>
+
+            <div className="vb-stat-grid">
+              <div><i>Standing</i><b>{survivors}/{seats}</b></div>
+              <div><i>Correct</i><b>{totalCorrect}</b></div>
+              <div><i>Shards</i><b>+{view.payout?.shards ?? 0}</b></div>
+              <div><i>Banked</i><b>{view.payout?.balance ?? 0}</b></div>
+            </div>
+
+            {track ? (
+              <div className="vb-track">
+                <div className="vb-track-top">
+                  <span>Boss track · {track.boss}</span>
+                  <b>{track.have}/{track.need}</b>
+                </div>
+                <div className="vb-track-bar" role="img" aria-label={track.have + " of " + track.need + " boss shards"}>
+                  <i style={{ width: trackPct + "%" }} />
+                </div>
+                <span className="vb-track-note">
+                  {track.owned
+                    ? "Already in your collection"
+                    : track.have >= track.need
+                      ? "Ready to synthesise in Cards"
+                      : "Win raids to unlock this card"}
+                </span>
+              </div>
+            ) : null}
+
+            <div className="vb-actions">
+              {view.payout && view.payout.balance > 0 ? (
+                <Link href="/cards" className="vb-btn solid">Open cards</Link>
+              ) : null}
+              <Link href="/party" className="vb-btn">Back to the lobby</Link>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

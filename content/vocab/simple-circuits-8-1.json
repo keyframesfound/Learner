@@ -1,0 +1,36 @@
+{
+  "slug": "simple-circuits-8-1",
+  "module": "sci.f2",
+  "words": [
+    {
+      "word": "closed circuit",
+      "meaning": "閉合電路",
+      "example": "A closed circuit forms a complete loop from one end of the cell."
+    },
+    {
+      "word": "open circuit",
+      "meaning": "斷路",
+      "example": "The torch goes off because the switch makes an open circuit."
+    },
+    {
+      "word": "conductor",
+      "meaning": "導體",
+      "example": "Copper is a conductor, so current can flow through it."
+    },
+    {
+      "word": "insulator",
+      "meaning": "絕緣體",
+      "example": "Rubber is an insulator, so it blocks the flow of electricity."
+    },
+    {
+      "word": "switch",
+      "meaning": "開關",
+      "example": "Press the switch to close the circuit and light the bulb."
+    },
+    {
+      "word": "graphite",
+      "meaning": "石墨",
+      "example": "Graphite in pencil lead conducts electricity, so it can close a circuit."
+    }
+  ]
+}

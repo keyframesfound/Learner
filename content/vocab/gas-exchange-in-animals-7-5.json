@@ -1,0 +1,36 @@
+{
+  "slug": "gas-exchange-in-animals-7-5",
+  "module": "sci.f2",
+  "words": [
+    {
+      "word": "air sac",
+      "meaning": "肺泡",
+      "example": "Gas exchange happens at the air sacs inside the lungs."
+    },
+    {
+      "word": "capillary",
+      "meaning": "微血管",
+      "example": "Each air sac is covered with many tiny capillaries."
+    },
+    {
+      "word": "gill",
+      "meaning": "鰓",
+      "example": "Fish take oxygen from the water through their gills."
+    },
+    {
+      "word": "water vapour",
+      "meaning": "水蒸氣",
+      "example": "Exhaled air holds more water vapour than inhaled air."
+    },
+    {
+      "word": "tar",
+      "meaning": "焦油",
+      "example": "Tar coats the air sac surface and lowers gas exchange efficiency."
+    },
+    {
+      "word": "respiration",
+      "meaning": "呼吸作用",
+      "example": "Respiration uses oxygen and releases carbon dioxide in cells."
+    }
+  ]
+}

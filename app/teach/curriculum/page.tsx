@@ -139,8 +139,14 @@ export default async function CurriculumPage({
               name="status"
               value={selectedLesson.status === "published" ? "draft" : "published"}
             />
-            <button type="submit" className="b">
-              {selectedLesson.status === "published" ? "Unpublish" : "Publish"}
+            <button
+              type="submit"
+              className={"vis has-label" + (selectedLesson.status === "published" ? " on" : "")}
+              aria-pressed={selectedLesson.status === "published"}
+              title="Hidden chapters disappear from the student path and their links stop working for students."
+            >
+              <i aria-hidden="true" />
+              {selectedLesson.status === "published" ? "Visible to students" : "Hidden from students"}
             </button>
           </form>
         ) : null}
@@ -160,17 +166,41 @@ export default async function CurriculumPage({
 
             {lessons.map((lesson, index) => {
               const open = selectedLesson?.id === lesson.id;
+              const visible = lesson.status === "published";
+              const archived = lesson.status === "archived";
               return (
                 <div key={lesson.id}>
-                  <Link
-                    className={"ch" + (open ? " open" : "")}
-                    href={`/teach/curriculum?c=${encodeURIComponent(active.id)}&l=${encodeURIComponent(lesson.id)}`}
-                  >
-                    <span className="i">{index + 1}</span>
-                    <span>{lesson.title}</span>
-                    <span className="n">{countById.get(lesson.id)?.notes ?? 0}</span>
-                    {open ? <span className="dots">⋯</span> : null}
-                  </Link>
+                  <div className={"chrow" + (open ? " open" : "")}>
+                    <Link
+                      className={"ch" + (open ? " open" : "")}
+                      href={`/teach/curriculum?c=${encodeURIComponent(active.id)}&l=${encodeURIComponent(lesson.id)}`}
+                    >
+                      <span className="i">{index + 1}</span>
+                      <span className="t">{lesson.title}</span>
+                      <span className="n">{countById.get(lesson.id)?.notes ?? 0}</span>
+                      {open ? <span className="dots">⋯</span> : null}
+                    </Link>
+                    <form action={setStatusAction} className="chvis">
+                      <input type="hidden" name="lessonId" value={lesson.id} />
+                      <input type="hidden" name="status" value={visible ? "draft" : "published"} />
+                      <button
+                        type="submit"
+                        className={"vis" + (visible ? " on" : "")}
+                        aria-pressed={visible}
+                        aria-label={`${lesson.title} — ${visible ? "visible to students" : "hidden from students"}`}
+                        title={
+                          archived
+                            ? "Archived — hidden from students"
+                            : visible
+                              ? "Visible to students. Click to hide."
+                              : "Hidden from students. Click to show."
+                        }
+                        disabled={archived}
+                      >
+                        <i aria-hidden="true" />
+                      </button>
+                    </form>
+                  </div>
 
                   {open
                     ? notes.map((block, blockIndex) => (
@@ -291,7 +321,12 @@ export default async function CurriculumPage({
                 <div className="efoot">
                   <span className="st">
                     <span className={"dot" + (selectedLesson.status === "published" ? "" : " draft")} />
-                    {selectedLesson.status === "published" ? "Published" : "Draft"} · edited {edited}
+                    {selectedLesson.status === "published"
+                      ? "Visible to students"
+                      : selectedLesson.status === "archived"
+                        ? "Archived"
+                        : "Hidden from students"}{" "}
+                    · edited {edited}
                   </span>
                   <span className="spacer" />
                   <Link className="b sm" href={`${lessonHref}&preview=1`} style={{ display: "inline-flex", alignItems: "center" }}>

@@ -1,0 +1,36 @@
+{
+  "slug": "identifiers",
+  "module": "ict.e2c",
+  "words": [
+    {
+      "word": "identifier",
+      "meaning": "識別符",
+      "example": "An identifier is the name you give a variable."
+    },
+    {
+      "word": "naming rule",
+      "meaning": "命名規則",
+      "example": "One naming rule is that a name cannot start with a digit."
+    },
+    {
+      "word": "underscore",
+      "meaning": "底線",
+      "example": "An underscore is allowed inside a name like _total."
+    },
+    {
+      "word": "keyword",
+      "meaning": "關鍵字",
+      "example": "You cannot use a keyword such as for as a name."
+    },
+    {
+      "word": "valid",
+      "meaning": "有效",
+      "example": "The name cool_2 is valid in Python."
+    },
+    {
+      "word": "invalid",
+      "meaning": "無效",
+      "example": "The name 2fast is invalid because it starts with a digit."
+    }
+  ]
+}

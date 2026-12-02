@@ -1,199 +1,354 @@
-/* Boss battle — ported from design/demo2.html #s-boss.
-   Every selector is scoped to .v-boss and every class carries a vb- prefix so
-   neither this file nor the global stylesheet can reach across screens. */
+/* Boss battle — the raid screen.
+   Ported from design/demo2.html #s-boss, then rebuilt as a single composed
+   stage: campus backdrop, boss on the right, the party on the ground line, and
+   the question panel underneath. Every selector is scoped to .v-boss and every
+   class carries a vb- prefix, so nothing here can reach another screen. */
 
 .v-boss {
+  --stage-max: 980px;
+  position: relative;
   display: flex;
   flex-direction: column;
   flex: 1;
   min-height: calc(100dvh - 84px);
   color: var(--ink);
+  background: var(--paper);
 }
 
-/* ── top strip ─────────────────────────────── */
-.v-boss .vb-top {
+/* ── hud ──────────────────────────────────────── */
+.v-boss .vb-hud {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 9px 16px;
+  align-items: stretch;
+  gap: 6px;
+  padding: 8px 10px;
   border-bottom: 3px solid var(--ink);
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: .5px;
+  background: var(--paper);
 }
-.v-boss .vb-top b { font-variant-numeric: tabular-nums; }
-.v-boss .vb-x { font-size: 15px; line-height: 1; cursor: pointer; color: inherit; text-decoration: none; }
+.v-boss .vb-exit {
+  flex: 0 0 34px;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font-size: 14px;
+  line-height: 1;
+  text-decoration: none;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.v-boss .vb-exit:active { transform: translate(2px, 2px); box-shadow: none; }
 
-/* ── stage ─────────────────────────────────── */
-.v-boss .vb-arena {
-  position: relative;
+.v-boss .vb-chip {
   flex: 1;
-  min-height: 420px;
-  overflow: hidden;
-  background:
-    repeating-linear-gradient(135deg, transparent 0 10px, rgba(17, 17, 17, .05) 10px 12px) 0 100% / 100% 48% no-repeat,
-    var(--paper);
+  min-width: 0;
+  display: grid;
+  align-content: center;
+  gap: 1px;
+  padding: 4px 8px;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
 }
-.v-boss .vb-arena::before {
-  content: "";
+.v-boss .vb-chip i {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.v-boss .vb-chip b {
+  font-family: var(--font-display);
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: -.4px;
+  font-variant-numeric: tabular-nums;
+}
+.v-boss .vb-chip b s { text-decoration: none; color: var(--ink-3); font-size: 10px; }
+
+.v-boss .vb-clock {
+  flex: 0 0 92px;
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--lime);
+}
+.v-boss .vb-clock-track {
+  display: block;
+  height: 5px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .22);
+  overflow: hidden;
+}
+.v-boss .vb-clock-track i {
+  display: block;
+  height: 100%;
+  background: var(--lime);
+  transition: width .1s linear, background .2s;
+}
+.v-boss .vb-clock b {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .4px;
+  font-variant-numeric: tabular-nums;
+}
+.v-boss .vb-clock.is-low { background: var(--orange); color: var(--ink); }
+.v-boss .vb-clock.is-low .vb-clock-track i { background: var(--ink); }
+
+/* ── the stage ───────────────────────────────── */
+.v-boss .vb-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 286px;
+  overflow: hidden;
+  border-bottom: 3px solid var(--ink);
+  background: linear-gradient(180deg, #F9F5E7 0%, #F1EDDC 54%, #E8E4D0 100%);
+}
+.v-boss .vb-stage.vb-shake { animation: vb-shake .32s ease-out; }
+
+.v-boss .vb-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.v-boss .vb-sun {
+  position: absolute;
+  right: 9%;
+  top: 7%;
+  width: clamp(96px, 21vw, 168px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--lime);
+  border: 3px solid var(--ink);
+  box-shadow: 0 0 0 8px rgba(212, 255, 63, .35);
+  pointer-events: none;
+}
+.v-boss .vb-hills path { fill: #E7E9D5; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.v-boss .vb-hills path + path { fill: #DBDFC6; }
+.v-boss .vb-halftone {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 42%;
+  height: 58%;
+  background-image: radial-gradient(rgba(17, 17, 17, .16) 1.3px, transparent 1.5px);
+  background-size: 9px 9px;
+  -webkit-mask-image: radial-gradient(circle at 76% 34%, #000 0 34%, transparent 72%);
+  mask-image: radial-gradient(circle at 76% 34%, #000 0 34%, transparent 72%);
+  pointer-events: none;
+}
+
+/* the arena is centred so a 1440px screen does not spread the fight apart */
+.v-boss .vb-arena {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--stage-max);
+  padding: 0 10px;
+}
+
+.v-boss .vb-ground {
   position: absolute;
   left: 0;
   right: 0;
-  top: 52%;
+  bottom: 0;
+  height: 21%;
   border-top: 3px solid var(--ink);
+  background: var(--lime);
+  background-image: repeating-linear-gradient(90deg, rgba(17, 17, 17, .07) 0 12px, transparent 12px 26px);
 }
-.v-boss .vb-plat {
+/* the halfway line: the party's half, the boss's half */
+.v-boss .vb-ground::after {
+  content: "";
   position: absolute;
+  left: 50%;
+  top: -3px;
+  bottom: 0;
+  border-left: 3px dashed rgba(17, 17, 17, .28);
+}
+.v-boss .vb-vs {
+  position: absolute;
+  left: 50%;
+  bottom: 21%;
+  transform: translate(-50%, 50%) rotate(-6deg);
+  z-index: 3;
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 1px;
+  padding: 2px 7px;
   border: 3px solid var(--ink);
-  border-radius: 50%;
-  background: #fff;
-  z-index: 1;
+  border-radius: 6px;
+  background: var(--paper);
+  box-shadow: 2px 2px 0 var(--ink);
+  pointer-events: none;
 }
-.v-boss .vb-plat-boss { width: 204px; aspect-ratio: 4 / 1; right: 1%; top: 146px; }
-.v-boss .vb-plat-party { left: 2%; right: 2%; width: auto; aspect-ratio: 10 / 1; bottom: 10px; background: var(--lime); }
 
-.v-boss .vb-actor { position: absolute; z-index: 2; transition: transform .22s cubic-bezier(.3, 1.6, .5, 1); }
-.v-boss .vb-actor svg { display: block; width: 100%; height: auto; overflow: visible; }
-.v-boss .vb-boss-actor { right: 4%; top: 14px; width: 152px; animation: vb-breathe 2.6s ease-in-out infinite; }
-.v-boss .vb-boss-actor .vb-art { display: block; }
-
-/* the party lineup: one slot per player */
-.v-boss .vb-party {
+/* ── boss ────────────────────────────────────── */
+.v-boss .vb-boss-side {
   position: absolute;
-  left: 2%;
-  right: 2%;
-  bottom: 18px;
+  right: 10px;
+  bottom: 15%;
+  width: clamp(124px, 26vw, 208px);
+  display: grid;
+  justify-items: center;
+}
+
+.v-boss .vb-plate {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: min(64%, 250px);
+  display: grid;
+  gap: 5px;
+  padding: 7px 9px;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 7px;
+  box-shadow: 4px 4px 0 var(--orange);
+  z-index: 4;
+}
+.v-boss .vb-plate-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.v-boss .vb-boss-name {
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.05;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.v-boss .vb-stars { display: flex; gap: 0; flex: 0 0 auto; }
+.v-boss .vb-stars i {
+  font-style: normal;
+  font-size: 8px;
+  line-height: 1;
+  color: #D8D5C6;
+}
+.v-boss .vb-stars i.is-on { color: var(--gold); -webkit-text-stroke: .6px var(--ink); }
+.v-boss .vb-hp { display: flex; gap: 2px; }
+.v-boss .vb-pip {
+  flex: 1;
+  height: 9px;
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  background: var(--orange);
+  transition: background .25s;
+}
+.v-boss .vb-pip.is-gone {
+  background: transparent;
+  background-image: repeating-linear-gradient(135deg, transparent 0 3px, rgba(17, 17, 17, .22) 3px 5px);
+}
+.v-boss .vb-plate-foot {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  color: var(--ink-3);
+  letter-spacing: .2px;
+}
+
+.v-boss .vb-boss-art { position: relative; width: 100%; display: grid; justify-items: center; }
+.v-boss .vb-boss-art .vb-art {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  animation: vb-breathe 3s ease-in-out infinite;
+}
+.v-boss .vb-art svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* ── party ───────────────────────────────────── */
+.v-boss .vb-lane {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 27%;
   display: flex;
   align-items: flex-end;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 0 12px 6px;
   z-index: 2;
-  gap: 1px;
 }
 .v-boss .vb-slot {
-  flex: 1;
+  flex: 0 1 92px;
   min-width: 0;
   display: grid;
   justify-items: center;
   align-content: end;
-  gap: 3px;
+  gap: 2px;
 }
-.v-boss .vb-slot .vb-actor { position: relative; width: 100%; max-width: 86px; }
-.v-boss .vb-slot .vb-art { display: block; }
-.v-boss .vb-hname {
-  font-size: 7px;
+.v-boss .vb-slot-tag {
+  font-family: var(--font-mono);
+  font-size: 7.5px;
   font-weight: 700;
-  letter-spacing: .1px;
-  padding: 1px 3px;
-  border-radius: 3px;
+  letter-spacing: .3px;
+  text-transform: uppercase;
+  padding: 1px 5px;
+  border-radius: 99px;
+  border: 2px solid var(--ink);
+  background: #fff;
   max-width: 100%;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.v-boss .vb-hyou {
-  font-size: 6.5px;
-  font-weight: 700;
-  letter-spacing: .4px;
-  line-height: 1;
-  background: var(--red-ink);
-  color: #fff;
-  border-radius: 2px;
-  padding: 1.5px 3px;
-}
-.v-boss .vb-hlife { display: flex; gap: 2px; }
-.v-boss .vb-hlife i {
-  width: 9px;
+.v-boss .vb-slot.is-you .vb-slot-tag { background: var(--ink); color: var(--lime); }
+.v-boss .vb-hearts { display: flex; gap: 2px; }
+.v-boss .vb-hearts i {
+  width: 8px;
   height: 5px;
   border: 2px solid var(--ink);
   border-radius: 1px;
   background: var(--lime);
 }
-/* a spent life is hollow and red */
-.v-boss .vb-hlife i.is-off { background: transparent; border-color: var(--red-ink); }
-/* a downed player keeps their row; only the sprite greys out */
-.v-boss .vb-slot.is-down .vb-actor { opacity: .35; filter: grayscale(1); }
+.v-boss .vb-hearts i.is-off { background: transparent; border-color: var(--red-ink); }
+.v-boss .vb-hero { position: relative; width: 100%; max-width: 84px; display: grid; justify-items: center; }
+.v-boss .vb-slot.is-down .vb-hero { opacity: .35; filter: grayscale(1); }
+.v-boss .vb-hero .vb-art { position: relative; z-index: 2; width: 100%; }
 
-/* ── status plates ─────────────────────────── */
-.v-boss .vb-status {
+.v-boss .vb-shadow {
   position: absolute;
-  z-index: 4;
-  width: 56%;
-  max-width: 216px;
-  background: #fff;
-  border: 3px solid var(--ink);
-  border-radius: 6px;
-  padding: 7px 9px;
-  box-shadow: 4px 4px 0 var(--orange);
-  display: grid;
-  gap: 4px;
-}
-.v-boss .vb-status-boss { top: 12px; left: 10px; }
-.v-boss .vb-status-party { bottom: 138px; right: 8px; width: 50%; box-shadow: 4px 4px 0 var(--ink); }
-.v-boss .vb-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-.v-boss .vb-name {
-  font-weight: 700;
-  font-size: 12.5px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.v-boss .vb-level {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 700;
-  color: var(--ink-3);
-  white-space: nowrap;
-}
-.v-boss .vb-hpline { display: flex; align-items: center; gap: 6px; }
-.v-boss .vb-tag {
-  font-family: var(--font-mono);
-  font-size: 8.5px;
-  font-weight: 700;
-  background: var(--ink);
-  color: var(--lime);
-  padding: 1px 4px;
-  border-radius: 2px;
-}
-.v-boss .vb-pips { flex: 1; display: flex; gap: 3px; }
-.v-boss .vb-pip {
-  flex: 1;
-  height: 10px;
-  border: 2.5px solid var(--ink);
-  border-radius: 2px;
-  transition: background .25s;
-}
-.v-boss .vb-status-boss .vb-pip { background: var(--orange); }
-.v-boss .vb-status-party .vb-pip { background: var(--lime); }
-.v-boss .vb-pip.is-gone {
-  background: transparent !important;
-  background-image: repeating-linear-gradient(135deg, transparent 0 3px, rgba(17, 17, 17, .18) 3px 5px) !important;
-}
-.v-boss .vb-num {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 700;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
+  left: 50%;
+  bottom: -3px;
+  transform: translateX(-50%);
+  width: 76%;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(17, 17, 17, .16);
+  z-index: 1;
 }
 
-/* ── strike feedback ───────────────────────── */
+/* ── strike feedback ─────────────────────────── */
 .v-boss .vb-art.vb-hurt { animation: vb-hurt .45s ease-out; }
 .v-boss .vb-sticker {
   position: absolute;
   z-index: 5;
   pointer-events: none;
-  font-weight: 700;
-  font-size: 12px;
-  padding: 3px 7px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  letter-spacing: -.4px;
+  padding: 2px 8px;
   border: 3px solid var(--ink);
-  border-radius: 4px;
+  border-radius: 5px;
   color: var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
   animation: vb-stick 1s cubic-bezier(.3, 1.6, .5, 1) forwards;
 }
-.v-boss .vb-sticker-boss { right: 24%; top: 22%; background: #fff; }
-.v-boss .vb-sticker-party { left: 24%; bottom: 34%; background: var(--orange); }
+.v-boss .vb-sticker-boss { right: 18%; top: 30%; background: var(--orange); }
+.v-boss .vb-sticker-party { left: 22%; bottom: 26%; background: #fff; }
 .v-boss .vb-flash {
   position: absolute;
   inset: 0;
@@ -203,75 +358,56 @@
   pointer-events: none;
   animation: vb-flash .35s ease-out;
 }
-.v-boss .vb-shake { animation: vb-shake .35s ease-out; }
 
-/* ── question panel ────────────────────────── */
-.v-boss .vb-panel {
-  border-top: 3px solid var(--ink);
-  background: var(--paper);
-  padding: 10px 14px 12px;
+/* ── question panel ──────────────────────────── */
+.v-boss .vb-play {
+  width: 100%;
+  max-width: var(--stage-max);
+  margin: 0 auto;
+  padding: 11px 12px 12px;
   display: grid;
-  gap: 8px;
+  gap: 9px;
 }
-.v-boss .vb-dialog {
-  background: #fff;
-  border: 3px solid var(--ink);
-  border-radius: 6px;
-  box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 5px var(--ink);
-  padding: 10px 12px;
-  min-height: 74px;
+.v-boss .vb-ask {
   display: grid;
   gap: 6px;
-  align-content: start;
+  padding: 10px 12px;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 9px;
+  box-shadow: 5px 5px 0 var(--ink);
 }
-.v-boss .vb-meta {
+.v-boss .vb-ask-meta {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
   font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 600;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: .3px;
   color: var(--ink-3);
 }
-.v-boss .vb-meta .vb-t { color: var(--blue); }
-.v-boss .vb-meta .vb-miss { color: var(--orange); }
-.v-boss .vb-clock {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--ink);
-  letter-spacing: .3px;
-  font-variant-numeric: tabular-nums;
-}
-.v-boss .vb-tbar {
-  height: 6px;
-  border: 2px solid var(--ink);
-  border-radius: 99px;
-  background: var(--paper);
-  overflow: hidden;
-}
-.v-boss .vb-tbar i {
-  display: block;
-  height: 100%;
-  width: 100%;
-  background: var(--lime);
-  transition: width .1s linear, background .2s;
-}
+.v-boss .vb-ask-meta b { color: var(--blue); }
+.v-boss .vb-ask-meta .vb-t { color: #2E7D32; }
+.v-boss .vb-ask-meta .vb-miss { color: var(--orange); }
+.v-boss .vb-ask-move { color: var(--ink-3); white-space: nowrap; }
+
 .v-boss .vb-prompt {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 24px;
-  line-height: 1.14;
-  letter-spacing: -.6px;
+  font-size: clamp(20px, 5.4vw, 30px);
+  line-height: 1.12;
+  letter-spacing: -.7px;
 }
-.v-boss .vb-say { margin: 0; font-size: 14.5px; font-weight: 700; line-height: 1.35; }
+.v-boss .vb-say { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.4; }
 .v-boss .vb-prompt code,
 .v-boss .vb-say code,
 .v-boss .vb-answer code,
 .v-boss .vb-result code {
   font-family: var(--font-mono);
   font-weight: 700;
-  font-size: .86em;
+  font-size: .82em;
   background: var(--paper);
   border: 2px solid var(--ink);
   border-radius: 3px;
@@ -280,50 +416,52 @@
 .v-boss .vb-result {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 9px;
   font-weight: 600;
   color: var(--ink-3);
   line-height: 1.5;
 }
 .v-boss .vb-result b { color: var(--ink); }
 
-/* ── answer cards, borrowed from the item screen ───────── */
-.v-boss .vb-answers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+/* ── answers ─────────────────────────────────── */
+.v-boss .vb-answers { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
 .v-boss .vb-answer {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   width: 100%;
   min-width: 0;
-  min-height: 50px;
-  padding: 9px 10px;
+  min-height: 56px;
+  padding: 9px 11px;
   text-align: left;
   background: #fff;
   color: var(--ink);
   border: 3px solid var(--ink);
-  border-radius: 8px;
+  border-radius: 9px;
   font-family: inherit;
   font-size: 13.5px;
   font-weight: 700;
+  line-height: 1.3;
   cursor: pointer;
   box-shadow: 4px 4px 0 var(--ink);
   transition: transform .12s, box-shadow .12s, background .15s, opacity .2s;
 }
 .v-boss .vb-answer .vb-letter {
-  flex: 0 0 26px;
-  height: 26px;
+  flex: 0 0 28px;
+  height: 28px;
   display: grid;
   place-items: center;
   border: 2px solid var(--ink);
-  border-radius: 4px;
+  border-radius: 5px;
   background: var(--paper);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0;
 }
 .v-boss .vb-answer .vb-txt { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .v-boss .vb-answer:disabled { cursor: default; }
-.v-boss .vb-answer:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+.v-boss .vb-answer:not(:disabled):hover { transform: translate(-1px, -1px); box-shadow: 6px 6px 0 var(--ink); }
+.v-boss .vb-answer:not(:disabled):active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
 .v-boss .vb-answer.is-picked { background: var(--blue); border-color: var(--blue); color: #fff; }
 .v-boss .vb-answer.is-picked .vb-letter { background: #fff; color: var(--blue); border-color: #fff; }
 .v-boss .vb-answer.is-right { background: var(--lime); border-color: var(--ink); color: var(--ink); }
@@ -332,13 +470,12 @@
 .v-boss .vb-answer.is-wrong .vb-letter { background: #fff; color: var(--red); border-color: #fff; }
 .v-boss .vb-answers.is-waiting .vb-answer:not(.is-right):not(.is-wrong) { opacity: .35; }
 
-/* a downed viewer gets a line instead of controls */
 .v-boss .vb-spectate {
   display: grid;
   gap: 3px;
   padding: 12px 14px;
   border: 3px dashed var(--ink);
-  border-radius: 8px;
+  border-radius: 9px;
   background: #fff;
 }
 .v-boss .vb-spectate b {
@@ -362,49 +499,161 @@
 }
 .v-boss .vb-hint.is-err { color: var(--red-ink); }
 
-/* ── end banner ────────────────────────────── */
-.v-boss .vb-banner {
+/* ── the end card ────────────────────────────── */
+.v-boss .vb-over {
   position: absolute;
   inset: 0;
-  z-index: 7;
+  z-index: 20;
   display: grid;
-  place-content: center;
+  place-items: center;
+  padding: 18px;
+  background: rgba(242, 239, 230, .78);
+  backdrop-filter: blur(5px);
+  animation: vb-fade .25s ease-out;
+}
+.v-boss .vb-over-card {
+  width: min(100%, 400px);
+  display: grid;
   justify-items: center;
   gap: 10px;
-  padding: 16px;
+  padding: 18px 18px 16px;
   text-align: center;
-  background: rgba(242, 239, 230, .94);
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 8px 8px 0 var(--ink);
+  animation: vb-pop .35s cubic-bezier(.2, 1.4, .4, 1);
 }
-.v-boss .vb-banner h2 {
+.v-boss .vb-over-tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: var(--lime);
+  transform: rotate(-2deg);
+}
+.v-boss .vb-over-card.is-down .vb-over-tag { background: var(--orange); }
+.v-boss .vb-over-card h2 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 29px;
-  letter-spacing: -.9px;
+  font-size: clamp(27px, 8vw, 36px);
+  letter-spacing: -1.2px;
   line-height: 1;
 }
-.v-boss .vb-banner p {
-  margin: 0;
+.v-boss .vb-over-card.is-down h2 { color: var(--red-ink); }
+.v-boss .vb-over-sub {
+  margin: -4px 0 0;
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: .3px;
   color: var(--ink-3);
 }
+.v-boss .vb-stat-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.v-boss .vb-stat-grid div {
+  display: grid;
+  gap: 1px;
+  padding: 7px 8px;
+  border-bottom: 2px solid var(--ink);
+  background: #FBFAF3;
+}
+.v-boss .vb-stat-grid div:nth-child(odd) { border-right: 2px solid var(--ink); }
+.v-boss .vb-stat-grid div:nth-last-child(-n+2) { border-bottom: 0; }
+.v-boss .vb-stat-grid i {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: .7px;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.v-boss .vb-stat-grid b {
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: -.4px;
+  font-variant-numeric: tabular-nums;
+}
+.v-boss .vb-track { width: 100%; display: grid; gap: 4px; text-align: left; }
+.v-boss .vb-track-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .3px;
+  color: var(--ink-2);
+}
+.v-boss .vb-track-top b { color: var(--ink); }
+.v-boss .vb-track-bar {
+  height: 12px;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: #FBFAF3;
+  overflow: hidden;
+}
+.v-boss .vb-track-bar i {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+  border-right: 2px solid var(--ink);
+  transition: width .4s ease-out;
+}
+.v-boss .vb-track-note {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.v-boss .vb-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 .v-boss .vb-btn {
   display: inline-grid;
   place-items: center;
+  min-height: 42px;
+  padding: 0 18px;
   font-family: var(--font-display);
   font-size: 13px;
-  background: var(--orange);
+  letter-spacing: -.2px;
+  background: #fff;
   color: var(--ink);
   border: 3px solid var(--ink);
-  border-radius: 6px;
-  padding: 10px 22px;
+  border-radius: 8px;
   cursor: pointer;
-  box-shadow: 4px 4px 0 var(--ink);
   text-decoration: none;
+  box-shadow: 3px 3px 0 var(--ink);
 }
-.v-boss .vb-banner.is-down h2 { color: var(--orange); }
+.v-boss .vb-btn.solid { background: var(--orange); }
+.v-boss .vb-btn:active { transform: translate(3px, 3px); box-shadow: none; }
 
-/* ── loading, lobby, dead-end states ───────── */
+/* ── top strip, for the loading / lobby / dead-end states ───── */
+.v-boss .vb-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 16px;
+  border-bottom: 3px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .5px;
+}
+.v-boss .vb-top b { font-variant-numeric: tabular-nums; }
+.v-boss .vb-x { font-size: 15px; line-height: 1; cursor: pointer; color: inherit; text-decoration: none; }
+
 .v-boss .vb-note {
   margin: 16px;
   padding: 16px;
@@ -463,42 +712,66 @@
   color: var(--ink-3);
 }
 
-/* ── motion ────────────────────────────────── */
-@keyframes vb-breathe { 50% { transform: translateY(-5px); } }
+/* ── motion ──────────────────────────────────── */
+@keyframes vb-breathe { 50% { transform: translateY(-4px); } }
 @keyframes vb-hurt {
   20% { transform: translateX(-8px) rotate(-4deg); filter: brightness(1.6); }
   45% { transform: translateX(7px) rotate(3deg); }
   70% { transform: translateX(-3px); }
 }
 @keyframes vb-shake {
-  25% { transform: translate(-6px, 3px); }
-  50% { transform: translate(5px, -3px); }
+  25% { transform: translate(-5px, 2px); }
+  50% { transform: translate(4px, -2px); }
   75% { transform: translate(-2px, 1px); }
 }
 @keyframes vb-stick {
-  0% { transform: scale(.3) rotate(-12deg); opacity: 0; }
-  25% { transform: scale(1.1) rotate(-6deg); opacity: 1; }
-  75% { transform: scale(1) rotate(-6deg) translateY(-10px); opacity: 1; }
-  100% { transform: scale(1) rotate(-6deg) translateY(-22px); opacity: 0; }
+  0% { transform: scale(.4) rotate(-10deg); opacity: 0; }
+  25% { transform: scale(1.08) rotate(-5deg); opacity: 1; }
+  75% { transform: scale(1) rotate(-5deg) translateY(-9px); opacity: 1; }
+  100% { transform: scale(1) rotate(-5deg) translateY(-20px); opacity: 0; }
 }
-@keyframes vb-flash { 30% { opacity: .25; } }
+@keyframes vb-flash { 30% { opacity: .22; } }
+@keyframes vb-fade { from { opacity: 0; } }
+@keyframes vb-pop { from { transform: scale(.94) translateY(8px); opacity: 0; } }
 
-@media (max-height: 720px) {
-  .v-boss .vb-arena { min-height: 368px; }
-  .v-boss .vb-boss-actor { width: 128px; }
-  .v-boss .vb-plat-boss { width: 176px; top: 124px; }
-  .v-boss .vb-status-party { bottom: 126px; }
-  .v-boss .vb-slot .vb-actor { max-width: 72px; }
+/* the boss is a teacher: CJK names need the system face, not Archivo Black */
+.v-boss .vb-boss-name {
+  font-family: "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", var(--font-display), sans-serif;
+}
+
+@media (min-width: 720px) {
+  .v-boss .vb-chip { flex: 0 0 96px; }
+  .v-boss .vb-chip-wide { flex: 0 0 110px; }
+  .v-boss .vb-clock { flex: 0 0 128px; }
+  .v-boss .vb-stage { min-height: 360px; }
+  .v-boss .vb-slot { flex-basis: 116px; }
+  .v-boss .vb-hero { max-width: 104px; }
+  .v-boss .vb-answers { gap: 11px; }
+  .v-boss .vb-answer { min-height: 62px; font-size: 14.5px; }
+  .v-boss .vb-play { padding: 14px 16px 16px; gap: 11px; }
+  .v-boss .vb-ask { padding: 12px 16px; }
+}
+
+@media (min-width: 1100px) {
+  .v-boss .vb-stage { min-height: 400px; }
+  .v-boss .vb-boss-side { width: 210px; right: 16px; }
+}
+
+@media (max-height: 700px) {
+  .v-boss .vb-stage { min-height: 240px; }
+  .v-boss .vb-hero { max-width: 68px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .v-boss .vb-boss-actor,
+  .v-boss .vb-boss-art .vb-art,
   .v-boss .vb-art.vb-hurt,
-  .v-boss .vb-shake,
+  .v-boss .vb-stage.vb-shake,
   .v-boss .vb-sticker,
-  .v-boss .vb-flash { animation: none !important; }
-  .v-boss .vb-tbar i,
+  .v-boss .vb-flash,
+  .v-boss .vb-over,
+  .v-boss .vb-over-card { animation: none !important; }
+  .v-boss .vb-clock-track i,
   .v-boss .vb-pip,
-  .v-boss .vb-actor,
-  .v-boss .vb-answer { transition: none !important; }
+  .v-boss .vb-answer,
+  .v-boss .vb-track-bar i { transition: none !important; }
 }

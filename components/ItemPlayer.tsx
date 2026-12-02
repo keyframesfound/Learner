@@ -45,6 +45,14 @@ type Props = {
   nextTitle?: string;
   lessonNumber?: number;
   notes?: NoteBlock[];
+  /** "vocab" is the optional key-word review: same player, different frame */
+  variant?: "drill" | "vocab";
+  /** where ✕ and the last screen go; the path by default */
+  backHref?: string;
+  backLabel?: string;
+  /** this chapter's key-word drill, when it has one */
+  wordsHref?: string;
+  wordsCount?: number;
 };
 
 export default function ItemPlayer({
@@ -56,7 +64,14 @@ export default function ItemPlayer({
   nextTitle,
   lessonNumber,
   notes = [],
+  variant = "drill",
+  backHref,
+  backLabel,
+  wordsHref,
+  wordsCount,
 }: Props) {
+  const isVocab = variant === "vocab";
+  const back = backHref ?? "/drill";
   const [i, setI] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
@@ -72,7 +87,9 @@ export default function ItemPlayer({
 
   const topBar = (at: number) => (
     <div className="v-top">
-      <Link href="/drill" className="v-x" aria-label="Leave lesson">✕</Link>
+      <Link href={back} className="v-x" aria-label={isVocab ? "Leave the key words" : "Leave lesson"}>
+        ✕
+      </Link>
       <span
         className="v-prog"
         role="progressbar"
@@ -84,7 +101,12 @@ export default function ItemPlayer({
       >
         <i style={{ width: `${items.length ? (at / items.length) * 100 : 0}%` }} />
       </span>
-      <span className="v-count">{step} · {at} / {items.length}</span>
+      <span className="v-count">{isVocab ? "Words" : step} · {at} / {items.length}</span>
+      {!isVocab && wordsHref ? (
+        <Link href={wordsHref} className="v-words" aria-label="Review the key words" title="Key words">
+          Aa
+        </Link>
+      ) : null}
     </div>
   );
 
@@ -101,8 +123,12 @@ export default function ItemPlayer({
               </svg>
             </div>
 
-            <div className="v-kicker">{perfect ? "Flawless" : "Lesson complete"}</div>
-            <h1 className="v-done-title">{perfect ? "Perfect run." : "Lesson complete."}</h1>
+            <div className="v-kicker">
+              {isVocab ? "Key words" : perfect ? "Flawless" : "Lesson complete"}
+            </div>
+            <h1 className="v-done-title">
+              {isVocab ? (perfect ? "Every word." : "Words reviewed.") : perfect ? "Perfect run." : "Lesson complete."}
+            </h1>
             <p className="v-done-sub">{lessonTitle}</p>
 
             <div className="v-stats">
@@ -117,7 +143,14 @@ export default function ItemPlayer({
             </div>
 
             <div className="v-actions">
-              {nextSlug ? (
+              {isVocab ? (
+                <>
+                  <Link href={back} className="v-btn">{backLabel ?? "Back to the chapter"} →</Link>
+                  <Link href="/drill" className="v-btn v-btn-ghost">
+                    Back to the path
+                  </Link>
+                </>
+              ) : nextSlug ? (
                 <>
                   <Link href={`/drill/${nextSlug}`} className="v-btn">
                     Next lesson{nextTitle ? `: ${nextTitle}` : ""} →
@@ -129,9 +162,16 @@ export default function ItemPlayer({
               ) : (
                 <Link href="/drill" className="v-btn">Back to the path →</Link>
               )}
-              <Link href="/party" className="v-done-link">
-                Party up for the boss
-              </Link>
+              {!isVocab && wordsHref ? (
+                <Link href={wordsHref} className="v-done-link">
+                  Review the key words{wordsCount ? ` · ${wordsCount}` : ""}
+                </Link>
+              ) : null}
+              {isVocab ? null : (
+                <Link href="/party" className="v-done-link">
+                  Party up for the boss
+                </Link>
+              )}
             </div>
           </div>
         </div>
@@ -184,6 +224,12 @@ export default function ItemPlayer({
             ) : (
               <Link href="/drill" className="v-btn v-cta">Back to the path</Link>
             )}
+
+            {wordsHref ? (
+              <Link href={wordsHref} className="v-btn v-btn-ghost v-words-open">
+                Key words{wordsCount ? ` · ${wordsCount}` : ""} — optional
+              </Link>
+            ) : null}
           </div>
         </div>
       </div>
@@ -254,8 +300,11 @@ export default function ItemPlayer({
       {topBar(i + 1)}
 
       <div className="v-scroll">
-        <span className="v-tag">{item.level}</span>
-        <h2 className="v-q">{item.prompt}</h2>
+        <span className={"v-tag" + (isVocab ? " is-words" : "")}>
+          {isVocab ? "Key word" : item.level}
+        </span>
+        <h2 className={"v-q" + (isVocab ? " v-q-word" : "")}>{item.prompt}</h2>
+        {isVocab ? <p className="v-vsub">What does it mean?</p> : null}
         {item.code && <div className="v-code">{item.code.map(codeLine)}</div>}
 
         <div className="v-opts">

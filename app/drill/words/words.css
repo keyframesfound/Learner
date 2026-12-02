@@ -1,0 +1,27 @@
+/* Key words index — the path's row language, grouped by module. */
+.v-words-page .wint {
+  margin: 16px 18px 2px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.v-words-page .wint b { color: var(--ink); }
+
+.v-words-page .wgroup { display: block; }
+
+.v-words-page .wgroup-h {
+  margin: 18px 18px 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* the number tile carries the chapter's word count */
+.v-words-page .row .no {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0;
+}

@@ -1,0 +1,36 @@
+{
+  "slug": "energy-from-food-7-3",
+  "module": "sci.f2",
+  "words": [
+    {
+      "word": "energy value",
+      "meaning": "能量值",
+      "example": "The energy value tells you how much energy a food provides."
+    },
+    {
+      "word": "kilojoule",
+      "meaning": "千焦耳",
+      "example": "Energy on a nutrition label may be given in kilojoules."
+    },
+    {
+      "word": "kilocalorie",
+      "meaning": "千卡",
+      "example": "One kilocalorie is equal to about 4.2 kilojoules."
+    },
+    {
+      "word": "respiration",
+      "meaning": "呼吸作用",
+      "example": "Respiration breaks down glucose inside cells to release energy."
+    },
+    {
+      "word": "glucose",
+      "meaning": "葡萄糖",
+      "example": "During respiration, glucose is broken down gradually to release energy."
+    },
+    {
+      "word": "nutrition label",
+      "meaning": "營養標籤",
+      "example": "The nutrition label shows the energy value of the snack."
+    }
+  ]
+}

@@ -1,13 +1,18 @@
 import { notFound } from "next/navigation";
 import ItemPlayer from "@/components/ItemPlayer";
-import { getLesson, getPath, viewer } from "@/lib/repo";
+import { getLesson, getPath, isStaff, viewer } from "@/lib/repo";
+
+/* the chapter's visibility is read per request: a hidden chapter must 404 the
+   moment a teacher flips the switch, not when the next deploy happens */
+export const dynamic = "force-dynamic";
 
 export default async function ItemPage({ params }: { params: Promise<{ lesson: string }> }) {
   const { lesson: slug } = await params;
-  const [v, data] = await Promise.all([viewer(), getLesson(slug)]);
+  const v = await viewer();
+  const data = await getLesson(slug, { allowHidden: isStaff(v) });
   if (!data) notFound();
 
-  const { lesson, items, notes } = data;
+  const { lesson, items, notes, vocab } = data;
 
   let nextSlug: string | undefined;
   let nextTitle: string | undefined;
@@ -33,6 +38,8 @@ export default async function ItemPage({ params }: { params: Promise<{ lesson: s
       nextTitle={nextTitle}
       lessonNumber={lessonNumber}
       notes={notes}
+      wordsHref={vocab.length ? `/drill/${lesson.slug}/words` : undefined}
+      wordsCount={vocab.length}
     />
   );
 }

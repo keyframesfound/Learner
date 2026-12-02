@@ -1,0 +1,36 @@
+{
+  "slug": "types",
+  "module": "ict.e2c",
+  "words": [
+    {
+      "word": "type",
+      "meaning": "類型",
+      "example": "The type of 3.0 is float."
+    },
+    {
+      "word": "string",
+      "meaning": "字串",
+      "example": "A string holds text inside quotes."
+    },
+    {
+      "word": "integer",
+      "meaning": "整數",
+      "example": "An integer is a whole number such as 7."
+    },
+    {
+      "word": "float",
+      "meaning": "浮點數",
+      "example": "A float stores a number with a decimal point."
+    },
+    {
+      "word": "conversion",
+      "meaning": "轉換",
+      "example": "Conversion changes a value from one type to another."
+    },
+    {
+      "word": "casting",
+      "meaning": "強制轉換",
+      "example": "Casting uses int() to turn text into a number."
+    }
+  ]
+}

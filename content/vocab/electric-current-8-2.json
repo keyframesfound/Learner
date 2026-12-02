@@ -1,0 +1,36 @@
+{
+  "slug": "electric-current-8-2",
+  "module": "sci.f2",
+  "words": [
+    {
+      "word": "electric current",
+      "meaning": "電流",
+      "example": "An electric current is a flow of electric charges round a circuit."
+    },
+    {
+      "word": "ammeter",
+      "meaning": "安培計",
+      "example": "We connect an ammeter in series to measure the current."
+    },
+    {
+      "word": "ampere",
+      "meaning": "安培",
+      "example": "The unit of current is the ampere, written as A."
+    },
+    {
+      "word": "heating effect",
+      "meaning": "熱效應",
+      "example": "The heating effect makes the kettle's heating part become hot."
+    },
+    {
+      "word": "magnetic effect",
+      "meaning": "磁效應",
+      "example": "The magnetic effect makes a current-carrying coil attract paper clips."
+    },
+    {
+      "word": "electromagnet",
+      "meaning": "電磁鐵",
+      "example": "A coil of wire carrying a current becomes an electromagnet."
+    }
+  ]
+}

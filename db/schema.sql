@@ -10,7 +10,8 @@ create type user_role     as enum ('student', 'teacher', 'admin');
 create type lesson_status as enum ('draft', 'published', 'archived');
 create type item_level    as enum ('recognize', 'recall', 'apply', 'construct');
 create type block_kind    as enum ('prose','callout','code','formula','mcq','fill',
-                                   'numeric','predict','challenge','structured','repl');
+                                   'numeric','predict','challenge','structured','repl',
+                                   'vocab');
 create type memory_phase  as enum ('new', 'learning', 'review', 'relearning');
 
 -- ─── identity ─────────────────────────────────────────────────────────────────
@@ -163,6 +164,52 @@ create table party_answers (
   created_at timestamptz not null default now(),
   primary key (party_id, round, user_id)
 );
+
+-- ─── game loop: teacher cards and shards ─────────────────────────────────────
+-- A teacher is a colleague who agreed to be in the game. consent defaults to
+-- false: a non-consenting teacher is absent, not greyed out (docs/GAME-LOOP.md §5).
+create table teachers (
+  id          text primary key,                -- 'chan-ict' — stable, printed on the card
+  user_id     uuid references users(id) on delete set null,
+  name        text not null,
+  track_id    text not null references tracks(id) on delete cascade,
+  module_id   text references modules(id) on delete set null,
+  star        smallint not null check (star between 1 and 5),
+  portrait    jsonb not null default '{}',     -- parametric portrait parts, see §6
+  quip        text not null default '',        -- one line on the card
+  status      text not null default 'active' check (status in ('active','retired')),
+  consent     boolean not null default false,
+  ord         int not null default 0,
+  created_at  timestamptz not null default now()
+);
+
+-- Balance is always sum(delta); a stored counter plus a ledger is two sources
+-- of truth. Payouts are written from settle(), which can run on every poll, so
+-- the unique indexes below are the idempotency guard, not application logic.
+create table shard_ledger (
+  id         bigint generated always as identity primary key,
+  user_id    uuid not null references users(id) on delete cascade,
+  teacher_id text not null references teachers(id) on delete cascade,
+  delta      int not null,
+  reason     text not null check (reason in ('raid','first-clear','event','consolation','craft','unlock')),
+  party_id   uuid references parties(id) on delete set null,
+  created_at timestamptz not null default now()
+);
+create unique index shard_raid_once on shard_ledger (party_id, user_id, reason)
+  where party_id is not null;
+create unique index shard_first_clear_once on shard_ledger (user_id, teacher_id)
+  where reason = 'first-clear';
+create index shard_balance on shard_ledger (user_id, teacher_id);
+
+create table cards (
+  user_id      uuid not null references users(id) on delete cascade,
+  teacher_id   text not null references teachers(id) on delete cascade,
+  first_won_at timestamptz not null default now(),
+  wins         int not null default 0,
+  primary key (user_id, teacher_id)
+);
+
+alter table parties add column boss_teacher_id text references teachers(id) on delete set null;
 
 -- ─── attempts: the spine ──────────────────────────────────────────────────────
 create table attempts (

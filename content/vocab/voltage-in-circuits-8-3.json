@@ -1,0 +1,36 @@
+{
+  "slug": "voltage-in-circuits-8-3",
+  "module": "sci.f2",
+  "words": [
+    {
+      "word": "voltage",
+      "meaning": "電壓",
+      "example": "The voltage of a cell tells you how much energy it gives to charges."
+    },
+    {
+      "word": "volt",
+      "meaning": "伏特",
+      "example": "The unit of voltage is the volt, written as V."
+    },
+    {
+      "word": "voltmeter",
+      "meaning": "伏特計",
+      "example": "Connect the voltmeter across the cell, in parallel with it."
+    },
+    {
+      "word": "potential difference",
+      "meaning": "電勢差",
+      "example": "The potential difference across the cell is measured in volts."
+    },
+    {
+      "word": "cell",
+      "meaning": "電池",
+      "example": "An AA cell has a voltage of 1.5 V."
+    },
+    {
+      "word": "terminal",
+      "meaning": "端子",
+      "example": "The red knob goes to the positive terminal of the cell."
+    }
+  ]
+}

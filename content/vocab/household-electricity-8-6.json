@@ -1,0 +1,36 @@
+{
+  "slug": "household-electricity-8-6",
+  "module": "sci.f2",
+  "words": [
+    {
+      "word": "mains electricity",
+      "meaning": "市電",
+      "example": "In Hong Kong, mains electricity is supplied at 220 V."
+    },
+    {
+      "word": "live pin",
+      "meaning": "火線腳",
+      "example": "The live pin of a plug is joined to the brown wire."
+    },
+    {
+      "word": "earth pin",
+      "meaning": "地線腳",
+      "example": "The earth pin is the longest pin on a Hong Kong plug."
+    },
+    {
+      "word": "short circuit",
+      "meaning": "短路",
+      "example": "A short circuit makes a very large current flow."
+    },
+    {
+      "word": "fuse",
+      "meaning": "熔斷器",
+      "example": "A fuse melts and cuts off the circuit when the current is too large."
+    },
+    {
+      "word": "circuit breaker",
+      "meaning": "斷路器",
+      "example": "A circuit breaker cuts off the current and can be reset."
+    }
+  ]
+}

@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learner — teacher</title>
+<meta name="theme-color" content="#062B4F">
+<link rel="icon" href="data:,">
+<title>Learner — IB DP teacher</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -275,6 +277,120 @@
   .phone p{font-size:12.5px;line-height:1.65;color:var(--ink-2)}
   .phone .tbl{margin:10px 0}
   .phone .callout{font-size:11.5px;margin-top:10px}
+
+  /* ── IB content additions (original theme) ─────────────────── */
+  .course .sess{color:var(--blue)}
+  .core{padding:14px 6px 0}
+  .core .lbl{font-family:'JetBrains Mono',monospace;font-size:8px;font-weight:700;letter-spacing:.8px;
+    color:var(--ink-3);text-transform:uppercase}
+  .core .chips{display:flex;gap:4px;margin-top:7px}
+  .core .chips span{font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:700;
+    letter-spacing:.4px;border:2px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--ink-3)}
+
+  .ch > span:nth-child(2){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ch em{font-style:normal;font-family:'JetBrains Mono',monospace;font-size:8px;font-weight:700;
+    letter-spacing:.3px;color:var(--ink-3);border:2px solid var(--line);border-radius:3px;
+    padding:0 3px;margin-left:5px}
+  .ch.open em{color:var(--ink);border-color:var(--ink)}
+  .ch .i.ia{font-size:7.5px;letter-spacing:-.4px;color:var(--geo)}
+
+  .callout.tok{border-left-color:var(--gold);background:#FFF9E6}
+  .callout.tok b{color:#8A6410}
+
+  .qitem{border:2px solid var(--line);border-radius:6px;background:#FCFBF6;padding:9px 10px}
+  .qstem{font-size:12.5px;font-weight:700;line-height:1.5}
+  .qstem .mk{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;color:var(--ink-3)}
+  .qmeta{display:flex;align-items:center;gap:7px;margin-top:8px;flex-wrap:wrap}
+  .cmdtag{font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700;letter-spacing:.2px;
+    border:2px solid var(--line);border-radius:4px;padding:0 5px;color:var(--ink-2);background:#fff;
+    white-space:nowrap}
+
+  .def{border:2px solid var(--line);border-radius:6px;padding:9px 10px;font-size:11.5px;
+    line-height:1.55;color:var(--ink-2);background:#FCFBF6}
+  .def b{display:block;font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:700;
+    letter-spacing:.6px;text-transform:uppercase;color:var(--ink-3);margin-bottom:5px}
+  .def strong{color:var(--ink)}
+  .ms{display:grid;gap:6px}
+  .ms div{display:flex;gap:8px;font-size:11.5px;line-height:1.45;color:var(--ink-2)}
+  .ms u{width:17px;height:17px;flex:0 0 17px;border:2px solid var(--ink);border-radius:3px;
+    display:grid;place-items:center;text-decoration:none;font-family:'JetBrains Mono',monospace;
+    font-size:9px;font-weight:700;background:var(--lime)}
+
+  .qbar .sel{width:330px}
+
+  .insights{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:auto;padding-top:14px}
+  .ins{border:3px solid var(--ink);border-radius:8px;background:#fff;padding:10px 11px;
+    display:flex;flex-direction:column;gap:4px;box-shadow:3px 3px 0 var(--line)}
+  .ins .ilbl{font-family:'JetBrains Mono',monospace;font-size:8px;font-weight:700;letter-spacing:.5px;
+    text-transform:uppercase;color:var(--ink-3)}
+  .ins b{font-family:'Archivo Black',sans-serif;font-size:15px;letter-spacing:-.4px}
+  .ins .cap{font-size:10px;line-height:1.4;color:var(--ink-3)}
+
+  .bars{margin-top:auto;padding-top:12px;border-top:2px solid var(--line)}
+  .bars .bh{display:flex;align-items:center;justify-content:space-between;
+    font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:700;letter-spacing:.5px;
+    text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
+  .bars .cols{display:flex;align-items:flex-end;gap:5px;height:70px}
+  .bars .cols div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;
+    align-items:center;gap:4px}
+  .bars .cols i{display:block;width:100%;border:2px solid var(--ink);border-bottom:0;
+    border-radius:3px 3px 0 0;background:var(--blue)}
+  .bars .cols div.lo i{background:var(--orange)}
+  .bars .cols div.hi i{background:var(--lime)}
+  .bars .cols u{text-decoration:none;font-family:'JetBrains Mono',monospace;font-size:8.5px;
+    color:var(--ink-3)}
+
+  .usage{margin-top:20px;max-width:640px;border:3px solid var(--ink);border-radius:8px;
+    background:#fff;padding:12px 14px;box-shadow:3px 3px 0 var(--line)}
+  .usage .uh{display:flex;align-items:baseline;justify-content:space-between;
+    font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:700;letter-spacing:.5px;
+    text-transform:uppercase;color:var(--ink-3)}
+  .usage .urow{display:grid;grid-template-columns:150px 1fr 40px 74px;align-items:center;gap:12px;
+    margin-top:12px}
+  .usage .un{font-size:12px;font-weight:700}
+  .usage .ub{height:10px;border:2px solid var(--ink);border-radius:99px;background:var(--paper);
+    overflow:hidden}
+  .usage .ub i{display:block;height:100%;background:var(--blue)}
+  .usage .ub.teal i{background:var(--geo)}
+  .usage .mono{text-align:right}
+
+  .iastrip{display:flex;align-items:center;gap:6px;margin:0 0 14px;padding:8px 10px;
+    border:3px solid var(--ink);border-radius:8px;background:#fff;box-shadow:3px 3px 0 var(--line)}
+  .iastrip .lbl{font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:700;
+    letter-spacing:.5px;text-transform:uppercase;color:var(--ink-3);margin-right:4px}
+  .iastrip .step{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;
+    border:2px solid var(--line);border-radius:99px;padding:2px 8px;color:var(--ink-2);
+    background:var(--paper)}
+  .iastrip .step b{font-family:'JetBrains Mono',monospace;font-size:9.5px}
+  .iastrip .step.done{background:var(--lime);border-color:var(--ink);color:var(--ink)}
+
+  .deadline{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700;
+    font-variant-numeric:tabular-nums}
+  .admin .r{min-height:34px}
+  .admin .qfoot{padding:14px 4px 7px}
+
+  .phone .in{display:flex;flex-direction:column;flex:1}
+  .phone .eyebrow{font-family:'JetBrains Mono',monospace;font-size:8px;font-weight:700;
+    letter-spacing:.7px;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+  .phone .score{display:flex;align-items:center;justify-content:space-between;margin-top:14px;
+    padding-top:12px;border-top:2px solid var(--line);font-family:'JetBrains Mono',monospace;
+    font-size:9px;color:var(--ink-3);letter-spacing:.3px}
+  .phone .score b{font-size:12px;color:var(--ink)}
+  .phone .pbtn{display:flex;align-items:center;justify-content:center;margin-top:10px;height:36px;
+    border:3px solid var(--ink);border-radius:7px;background:var(--ink);color:var(--lime);
+    font-size:12px;font-weight:700;box-shadow:3px 3px 0 var(--geo)}
+  .phone .keyterm{margin-top:10px;border:2px solid var(--line);border-radius:6px;
+    background:#FCFBF6;padding:8px 10px}
+  .phone .keyterm span{display:block;font-family:'JetBrains Mono',monospace;font-size:7.5px;
+    font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--ink-3)}
+  .phone .keyterm b{display:block;font-size:11px;margin:2px 0}
+  .phone .keyterm p{font-size:10.5px;line-height:1.5;color:var(--ink-2)}
+  .phone .next{margin-top:auto;padding-top:12px;border-top:2px solid var(--line)}
+  .phone .next span{display:block;font-family:'JetBrains Mono',monospace;font-size:8px;
+    font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--ink-3)}
+  .phone .next b{display:block;font-size:11px;margin-top:3px}
+
+  .note{font-size:11.5px;line-height:1.6;color:var(--ink-3)}
 </style>
 </head>
 <body>
@@ -290,32 +406,40 @@
 <div class="app">
 
   <aside class="rail">
-    <div class="brand"><b>Learner</b><i>Teacher</i></div>
+    <div class="brand">
+      <b>Learner</b><i>Teacher</i>
+    </div>
 
     <div class="course">
       <i>Editing</i>
-      <b>F4 Geography</b>
-      <span>6 chapters · 96 questions</span>
+      <b>IB Geography HL</b>
+      <span>DP1 · 6 units · 96 questions</span>
+      <span class="sess">Session May 2027</span>
     </div>
 
     <nav class="nav" id="nav">
-      <a href="#curriculum" data-s="curriculum" style="--c:var(--lime)">
+      <a href="#curriculum" data-s="curriculum">
         <svg viewBox="0 0 24 24"><path d="M5 4.5h9l5 5v10H5z"/><path d="M14 4.5v5h5M8 14h7M8 17h4"/></svg>
         Curriculum <span class="n">6</span>
       </a>
-      <a href="#classes" data-s="classes" style="--c:var(--blue)">
+      <a href="#classes" data-s="classes">
         <svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3.4 20c1.2-3.2 3.1-4.8 5.6-4.8s4.4 1.6 5.6 4.8"/><path d="M16 6.4a3 3 0 0 1 0 5.6M17.4 15.6c1.7.5 2.9 2 3.6 4.4"/></svg>
         Classes <span class="n">3</span>
       </a>
-      <a href="#admin" data-s="admin" style="--c:var(--gold)">
+      <a href="#admin" data-s="admin">
         <svg viewBox="0 0 24 24"><path d="M4 6.5h9M17 6.5h3M4 12h3M11 12h9M4 17.5h7M15 17.5h5"/><circle cx="15" cy="6.5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="13" cy="17.5" r="2"/></svg>
         Admin
       </a>
     </nav>
 
+    <div class="core">
+      <div class="lbl">DP core</div>
+      <div class="chips"><span>TOK</span><span>EE</span><span>CAS</span></div>
+    </div>
+
     <div class="who">
-      <span class="av">MC</span>
-      <span><b>Mr. Cheung</b><span>Geography</span></span>
+      <span class="av">JW</span>
+      <span><b>Mr. Whitfield</b><span>DP Geography</span></span>
     </div>
   </aside>
 
@@ -324,46 +448,47 @@
     <!-- ── notes ───────────────────────────── -->
     <section class="screen on" id="curriculum">
       <div class="topstrip">
-        <button class="fchip on">F4 Geography <span class="c">2 classes</span></button>
-        <button class="fchip">F5 Geography <span class="c">1 class</span></button>
+        <button class="fchip on">IB Geography HL <span class="c">DP1 · 2 groups</span></button>
+        <button class="fchip">IB Geography SL <span class="c">DP2 · 1 group</span></button>
         <a class="fchip add" href="#newcur">+ New curriculum</a>
         <span class="div"></span>
         <div class="seg"><a href="#curriculum" class="on">Notes</a><a href="#questions">Questions</a></div>
         <span class="spacer"></span>
         <span class="autosave">Saved 2 min ago</span>
-        <button class="b" style="margin-left:12px">Publish</button>
+        <button class="b solid" style="margin-left:12px">Publish</button>
       </div>
 
       <div class="body">
         <div class="panes">
           <div class="tree">
-            <div class="lblrow"><div class="lbl">Chapters</div><button class="mini">+</button></div>
+            <div class="lblrow"><div class="lbl">Units &amp; themes</div><button class="mini">+</button></div>
 
-        <div class="ch"><span class="i">1</span><span>Opportunities and risks</span><span class="n">12</span></div>
-        <div class="ch"><span class="i">2</span><span>Managing rivers and coasts</span><span class="n">10</span></div>
-        <div class="ch"><span class="i">3</span><span>Changing industrial location</span><span class="n">8</span></div>
-        <div class="ch"><span class="i">4</span><span>Building a sustainable city</span><span class="n">11</span></div>
-        <div class="ch"><span class="i">5</span><span>Combating famine</span><span class="n">9</span></div>
-            <div class="ch open" style="margin-top:6px"><span class="i">6</span><span>Weather and climate</span><span class="n">14</span><span class="dots">⋯</span></div>
+            <div class="ch"><span class="i">1</span><span>Changing population</span><span class="n">12</span></div>
+            <div class="ch open"><span class="i">2</span><span>Climate — risk &amp; resilience</span><span class="n">10</span><span class="dots">⋯</span></div>
+            <div class="ch"><span class="i">3</span><span>Resource consumption <em>HL</em></span><span class="n">8</span></div>
+            <div class="ch"><span class="i">4</span><span>Freshwater <em>Option A</em></span><span class="n">11</span></div>
+            <div class="ch"><span class="i">5</span><span>Urban environments <em>Option G</em></span><span class="n">9</span></div>
+            <div class="ch"><span class="i">6</span><span>Power, places &amp; networks <em>HL</em></span><span class="n">14</span></div>
+            <div class="ch" style="margin-top:4px"><span class="i ia">IA</span><span>Internal assessment</span><span class="n">4</span></div>
 
-        <div class="fr"><span class="g">⋮⋮</span><span class="i">1</span><span>What the monsoon is</span></div>
-        <div class="fr"><span class="g">⋮⋮</span><span class="i">2</span><span>Pressure gradient force</span></div>
-        <div class="fr on"><span class="g">⋮⋮</span><span class="i">3</span><span>Why Hong Kong is humid in summer</span></div>
-        <div class="fr"><span class="g">⋮⋮</span><span class="i">4</span><span>Reading a synoptic chart</span></div>
-            <div class="fr"><span class="g">⋮⋮</span><span class="i">5</span><span>The monsoon trough</span></div>
-            <div class="fr"><span class="g">⋮⋮</span><span class="i">6</span><span>Humidity and dew point</span></div>
-            <div class="thint">Drag a note by its grip to reorder it in this chapter</div>
-            <div class="addrow in"><b>+</b> New note in Weather and climate</div>
-            <div class="addrow"><b>+</b> New chapter</div>
+            <div class="fr"><span class="g">⋮⋮</span><span class="i">1</span><span>Climate as a system</span></div>
+            <div class="fr"><span class="g">⋮⋮</span><span class="i">2</span><span>The enhanced greenhouse effect</span></div>
+            <div class="fr on"><span class="g">⋮⋮</span><span class="i">3</span><span>Why the monsoon brings summer rain</span></div>
+            <div class="fr"><span class="g">⋮⋮</span><span class="i">4</span><span>Reading a climate risk map</span></div>
+            <div class="fr"><span class="g">⋮⋮</span><span class="i">5</span><span>Adaptation and mitigation compared</span></div>
+            <div class="fr"><span class="g">⋮⋮</span><span class="i">6</span><span>Vulnerability in low-lying states</span></div>
+            <div class="thint">Drag a note by its grip to reorder it in this unit</div>
+            <div class="addrow in"><b>+</b> New note in this unit</div>
+            <div class="addrow"><b>+</b> New unit</div>
           </div>
 
           <div class="edit">
-            <div class="crumb">F4 Geography / <b>Weather and climate</b> / fragment 3 of 14</div>
-            <div class="etitle">Why Hong Kong is humid in summer</div>
+            <div class="crumb">IB Geography HL / <b>Climate — vulnerability &amp; resilience</b> / note 3 of 10</div>
+            <div class="etitle">Why the south-west monsoon brings summer rain</div>
 
             <div class="blk sel">
               <div class="bk"><span class="grip">⋮⋮</span> Note</div>
-              <div class="fld">In summer the south-west monsoon carries warm, moist air from the Indian Ocean and the South China Sea. Because the air is warm it can hold a lot of water vapour, so relative humidity stays above 80% for most of June to August.</div>
+              <div class="fld">Between June and August the south-west monsoon draws warm, moist maritime tropical air from the Indian Ocean and the Bay of Bengal across South and South-east Asia. Because the air is warm it holds a great deal of water vapour, so relative humidity stays above 80% for most of the season. Orographic lift over coastal highlands and strong afternoon convection then trigger frequent heavy showers.</div>
             </div>
 
             <div class="blk">
@@ -371,13 +496,32 @@
               <div class="tbl">
                 <div>Summer</div><div>Winter</div>
                 <div>South-west monsoon</div><div>North-east monsoon</div>
-                <div>Maritime, moist</div><div>Continental, dry</div>
+                <div>Indian Ocean &amp; Bay of Bengal</div><div>Continental Siberia</div>
+                <div>Maritime tropical, moist</div><div>Continental polar, dry</div>
+                <div>RH above 80%</div><div>RH often below 60%</div>
               </div>
             </div>
 
             <div class="blk">
-              <div class="bk"><span class="grip">⋮⋮</span> Exam callout</div>
-              <div class="callout"><b>Marking</b><span>Name the wind direction, not just “moist air”. The mark is for the direction and the source region.</span></div>
+              <div class="bk"><span class="grip">⋮⋮</span> Command term</div>
+              <div class="callout"><b>Explain</b><span><strong>Explain</strong> — give reasons in order and link cause to outcome. Two developed points earn both marks; two named winds alone earn one.</span></div>
+            </div>
+
+            <div class="blk">
+              <div class="bk"><span class="grip">⋮⋮</span> TOK link</div>
+              <div class="callout tok"><b>TOK</b><span>Is a climate model evidence or prediction — and what would justify trusting either?</span></div>
+            </div>
+
+            <div class="blk">
+              <div class="bk"><span class="grip">⋮⋮</span> Linked exam question</div>
+              <div class="qitem">
+                <div class="qstem">Explain two ways the south-west monsoon brings seasonal rain to South Asia. <span class="mk">[4]</span></div>
+                <div class="qmeta">
+                  <span class="cmdtag">Explain</span>
+                  <span class="lvl">SL</span>
+                  <span class="mono dim3">Paper 1 · Section A</span>
+                </div>
+              </div>
             </div>
 
             <div class="addblk">+ Add block</div>
@@ -396,8 +540,8 @@
     <!-- ── questions ───────────────────────── -->
     <section class="screen" id="questions">
       <div class="topstrip">
-        <button class="fchip on">F4 Geography <span class="c">2 classes</span></button>
-        <button class="fchip">F5 Geography <span class="c">1 class</span></button>
+        <button class="fchip on">IB Geography HL <span class="c">DP1 · 2 groups</span></button>
+        <button class="fchip">IB Geography SL <span class="c">DP2 · 1 group</span></button>
         <a class="fchip add" href="#newcur">+ New curriculum</a>
         <span class="div"></span>
         <div class="seg"><a href="#curriculum">Notes</a><a href="#questions" class="on">Questions</a></div>
@@ -407,99 +551,143 @@
 
       <div class="body">
         <div class="qbar">
-          <span class="lbl">Chapter</span>
-          <div class="sel">Weather and climate <i>▾</i></div>
-          <span class="mono dim3">14 questions · 6 notes</span>
+          <span class="lbl">Unit</span>
+          <div class="sel">Climate — vulnerability &amp; resilience <i>▾</i></div>
+          <span class="mono dim3">14 questions · 6 notes · 4 exam-style</span>
         </div>
 
         <div class="qwrap">
           <div class="qlist">
             <div class="bt">
-              <div class="r h" style="grid-template-columns:1fr 190px 90px 100px 90px">
-                <div>Question</div><div>Answer</div><div>Wrong</div><div>Level</div><div>Edited</div>
+              <div class="r h" style="grid-template-columns:1fr 132px 96px 62px">
+                <div>Question</div><div>Command term</div><div>Grade ≤3</div><div>Level</div>
               </div>
-              <div class="r addq"><span><b>+</b> New question in Weather and climate</span></div>
+              <div class="r addq"><span><b>+</b> New question in this unit</span></div>
 
-        <div class="r cur" style="grid-template-columns:1fr 190px 90px 100px 90px">
-          <div class="stem">Hong Kong's summer rain comes mainly from</div>
-          <div class="ans"><span class="k">B</span></div>
-          <div class="mono hot">61%</div>
-          <div class="lvl">Core</div>
-          <div class="mono dim3">2 days</div>
-        </div>
-        <div class="r " style="grid-template-columns:1fr 190px 90px 100px 90px">
-          <div class="stem">Two places 40 km apart read 1,004 and 1,020 hPa. The pressure gradient is</div>
-          <div class="ans"><span class="k">0.4 hPa/km</span></div>
-          <div class="mono ">48%</div>
-          <div class="lvl">Core</div>
-          <div class="mono dim3">3 days</div>
-        </div>
-        <div class="r " style="grid-template-columns:1fr 190px 90px 100px 90px">
-          <div class="stem">Which condition does not favour tropical cyclone formation?</div>
-          <div class="ans"><span class="k">Strong shear</span></div>
-          <div class="mono ">54%</div>
-          <div class="lvl">Core</div>
-          <div class="mono dim3">3 days</div>
-        </div>
-        <div class="r " style="grid-template-columns:1fr 190px 90px 100px 90px">
-          <div class="stem">Hong Kong winters are dry because the continental air is</div>
-          <div class="ans"><span class="k">Cold and dry</span></div>
-          <div class="mono ">39%</div>
-          <div class="lvl">Core</div>
-          <div class="mono dim3">5 days</div>
-        </div>
-        <div class="r " style="grid-template-columns:1fr 190px 90px 100px 90px">
-          <div class="stem">In summer the monsoon trough sits</div>
-          <div class="ans"><span class="k">North of the Equator</span></div>
-          <div class="mono hot">57%</div>
-          <div class="lvl">Elective</div>
-          <div class="mono dim3">1 week</div>
-        </div>
-        <div class="r " style="grid-template-columns:1fr 190px 90px 100px 90px">
-          <div class="stem">Orographic rain forms when air</div>
-          <div class="ans"><span class="k">Rises over relief</span></div>
-          <div class="mono ">22%</div>
-          <div class="lvl">Elective</div>
-          <div class="mono dim3">1 week</div>
-        </div>
-        <div class="r " style="grid-template-columns:1fr 190px 90px 100px 90px">
-          <div class="stem">Isobars are close together. The wind is</div>
-          <div class="ans"><span class="k">Strong</span></div>
-          <div class="mono ">31%</div>
-          <div class="lvl">Elective</div>
-          <div class="mono dim3">2 weeks</div>
-        </div>
-        <div class="r " style="grid-template-columns:1fr 190px 90px 100px 90px">
-          <div class="stem">Relative humidity falls by afternoon because</div>
-          <div class="ans"><span class="k">Warm air holds more vapour</span></div>
-          <div class="mono hot">66%</div>
-          <div class="lvl">Elective</div>
-          <div class="mono dim3">2 weeks</div>
-        </div>
+              <div class="r cur" style="grid-template-columns:1fr 132px 96px 62px">
+                <div class="stem">Explain two ways the enhanced greenhouse effect raises climate risk in low-lying coastal states</div>
+                <div><span class="cmdtag">Explain</span></div>
+                <div class="mono hot">61%</div>
+                <div class="lvl">SL</div>
+              </div>
+              <div class="r" style="grid-template-columns:1fr 132px 96px 62px">
+                <div class="stem">Analyse the changing contribution of fossil fuels to global energy supply</div>
+                <div><span class="cmdtag">Analyse</span></div>
+                <div class="mono">48%</div>
+                <div class="lvl">HL</div>
+              </div>
+              <div class="r" style="grid-template-columns:1fr 132px 96px 62px">
+                <div class="stem">Evaluate one adaptation strategy for water scarcity in a named region</div>
+                <div><span class="cmdtag">Evaluate</span></div>
+                <div class="mono">54%</div>
+                <div class="lvl">HL</div>
+              </div>
+              <div class="r" style="grid-template-columns:1fr 132px 96px 62px">
+                <div class="stem">Describe the weather associated with the monsoon trough on the synoptic chart</div>
+                <div><span class="cmdtag">Describe</span></div>
+                <div class="mono">39%</div>
+                <div class="lvl">SL</div>
+              </div>
+              <div class="r" style="grid-template-columns:1fr 132px 96px 62px">
+                <div class="stem">Examine the link between population distribution and physical geography</div>
+                <div><span class="cmdtag">Examine</span></div>
+                <div class="mono hot">57%</div>
+                <div class="lvl">SL</div>
+              </div>
+              <div class="r" style="grid-template-columns:1fr 132px 96px 62px">
+                <div class="stem">To what extent do global networks reduce inequality between countries</div>
+                <div><span class="cmdtag">To what extent</span></div>
+                <div class="mono">22%</div>
+                <div class="lvl">HL</div>
+              </div>
+              <div class="r" style="grid-template-columns:1fr 132px 96px 62px">
+                <div class="stem">Suggest two reasons why drought vulnerability differs within one country</div>
+                <div><span class="cmdtag">Suggest</span></div>
+                <div class="mono">31%</div>
+                <div class="lvl">SL</div>
+              </div>
+              <div class="r" style="grid-template-columns:1fr 132px 96px 62px">
+                <div class="stem">Justify one fieldwork method used to measure river discharge</div>
+                <div><span class="cmdtag">Justify</span></div>
+                <div class="mono hot">66%</div>
+                <div class="lvl">IA</div>
+              </div>
+              <div class="r" style="grid-template-columns:1fr 132px 96px 62px">
+                <div class="stem">Explain why the ITCZ shifts north in July</div>
+                <div><span class="cmdtag">Explain</span></div>
+                <div class="mono">44%</div>
+                <div class="lvl">SL</div>
+              </div>
+              <div class="r" style="grid-template-columns:1fr 132px 96px 62px">
+                <div class="stem">Analyse the role of ocean currents in regional climate</div>
+                <div><span class="cmdtag">Analyse</span></div>
+                <div class="mono">36%</div>
+                <div class="lvl">HL</div>
+              </div>
+              <div class="r" style="grid-template-columns:1fr 132px 96px 62px">
+                <div class="stem">Evaluate one mitigation strategy used in a named country</div>
+                <div><span class="cmdtag">Evaluate</span></div>
+                <div class="mono">58%</div>
+                <div class="lvl">HL</div>
+              </div>
+              <div class="r" style="grid-template-columns:1fr 132px 96px 62px">
+                <div class="stem">Describe the pattern of drought risk shown on the map</div>
+                <div><span class="cmdtag">Describe</span></div>
+                <div class="mono">27%</div>
+                <div class="lvl">SL</div>
+              </div>
             </div>
-            <div class="qfoot"><span>8 of 14 shown · wrong share is from attempts, last 14 days</span><a class="rm" href="#">Show all</a></div>
+            <div class="qfoot"><span>12 of 14 shown · “grade ≤3” is the share of attempts scoring 3 or below, last 14 days</span><a class="rm" href="#">Show all</a></div>
+
+            <div class="insights">
+              <div class="ins"><span class="ilbl">Weakest command term</span><b>Evaluate · 54% ≤3</b><span class="cap">The judgement step is being skipped, not the content</span></div>
+              <div class="ins"><span class="ilbl">Mark schemes</span><b>12 / 14 complete</b><span class="cap">Two items still need band descriptors</span></div>
+              <div class="ins"><span class="ilbl">Paper coverage</span><b>P1 9 · P2 5</b><span class="cap">Four items are HL extension only</span></div>
+            </div>
           </div>
 
           <div class="qed">
-            <div class="hd"><b>Editing item 1</b><span class="lvl">Core</span></div>
+            <div class="hd"><b>Item 1 · Paper 1, Section A</b><span class="lvl">SL</span></div>
 
-            <div class="fld" style="font-size:13px;font-weight:700;line-height:1.45">Hong Kong's summer rain comes mainly from</div>
+            <div class="fld" style="font-size:13px;font-weight:600;line-height:1.5">Explain two ways the enhanced greenhouse effect raises climate risk in low-lying coastal states. <span class="mk" style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:500;color:var(--ink-3)">[4]</span></div>
 
-            <div class="oq"> <u>A</u> Tropical cyclones </div>
-            <div class="oq on"><u>B</u> The south-west monsoon </div>
-            <div class="oq"><u>C</u> Local convection only </div>
-            <div class="oq"><u>D</u> Cold fronts moving south </div>
+            <div class="def">
+              <b>Command term</b>
+              <strong>Explain</strong> — give reasons in order, linking cause to consequence. A list of causes without linkage caps at 2 of 4 marks.
+            </div>
 
-            <div class="bk" style="margin:2px 0 0">Why, in one line</div>
-            <div class="fld">The south-west monsoon carries moist maritime air from the Indian Ocean and the South China Sea.</div>
+            <div class="def" style="background:#fff">
+              <b>Mark scheme · 4 marks</b>
+              <div class="ms">
+                <div><u>1</u><span>Names a greenhouse gas and its anthropogenic source</span></div>
+                <div><u>2</u><span>Links warming to thermal expansion and ice-melt</span></div>
+                <div><u>3</u><span>Links sea-level rise to exposure in low-lying states</span></div>
+                <div><u>4</u><span>Develops risk with a named place or process</span></div>
+              </div>
+            </div>
 
-            <div class="ev"><b>61% answered A.</b> Students read “rain in summer” as “typhoon season”. Consider rewording the stem to “the rain that falls on most summer days”.</div>
+            <div class="ev"><b>61% scored ≤ grade 3.</b> Most named a gas but stopped before linking warming to a risk outcome; the second mark was lost on the link, not the knowledge.</div>
+
+            <div class="qfoot" style="padding:0"><span>Grade 4 boundary · 55% · May 2026 series</span></div>
 
             <div style="display:flex;gap:8px;margin-top:2px">
-              <button class="b sm">Change answer</button>
+              <button class="b sm">Edit mark scheme</button>
               <button class="b sm solid">Save item</button>
             </div>
             <a class="danger" href="#">Delete item</a>
+
+            <div class="bars">
+              <div class="bh"><span>Grades awarded</span><span>148 attempts</span></div>
+              <div class="cols">
+                <div class="lo"><i style="height:8%"></i><u>1</u></div>
+                <div class="lo"><i style="height:16%"></i><u>2</u></div>
+                <div class="lo"><i style="height:34%"></i><u>3</u></div>
+                <div><i style="height:56%"></i><u>4</u></div>
+                <div><i style="height:48%"></i><u>5</u></div>
+                <div class="hi"><i style="height:26%"></i><u>6</u></div>
+                <div class="hi"><i style="height:11%"></i><u>7</u></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -510,25 +698,34 @@
       <div class="topstrip">
         <a class="back" href="#curriculum">← Curriculum</a>
         <span class="div"></span>
-        <span class="autosave">New curriculum</span>
+        <span class="autosave">Draft · not visible to students</span>
+        <span class="spacer"></span>
+        <button class="b">Save draft</button>
       </div>
 
       <div class="body">
         <h1>New curriculum</h1>
-        <div class="sub">Name it the way students see it: form, then subject</div>
+        <div class="sub">Name it the way students see it: programme, then subject and level</div>
 
-        <div class="newc" style="max-width:620px;margin-top:18px;align-self:flex-start">
+        <div class="newc" style="max-width:640px;margin-top:18px;align-self:flex-start">
           <div class="lbl">Curriculum</div>
           <div class="fl">Name</div>
-          <div class="fld">F4 Biology</div>
+          <div class="fld">IB Biology HL</div>
+
           <div class="fl" style="margin-top:4px">Subject</div>
           <div class="sel">Biology <i>▾</i></div>
 
-          <div class="fl" style="margin-top:6px">Start from</div>
-          <div class="radio on"><u></u> Start empty</div>
-          <div class="radio"><u></u> Copy the chapter structure from F4 Geography</div>
+          <div class="fl" style="margin-top:4px">Level</div>
+          <div class="sel">Higher Level (HL) <i>▾</i></div>
 
-          <div class="hint">You own this curriculum. It stays invisible to students until you publish a chapter and attach a class to it.</div>
+          <div class="fl" style="margin-top:4px">Session</div>
+          <div class="sel">May 2027 <i>▾</i></div>
+
+          <div class="fl" style="margin-top:8px">Start from</div>
+          <div class="radio on"><u></u> Start empty</div>
+          <div class="radio"><u></u> Copy the unit structure from IB Geography HL</div>
+
+          <div class="hint">You own this curriculum. Students see a unit only once it is published and attached to a teaching group. The DP coordinator is notified when it goes live.</div>
           <button class="b solid" style="margin-top:2px">Create curriculum</button>
           <a class="rm" href="#curriculum" style="align-self:flex-start">Cancel</a>
         </div>
@@ -538,53 +735,69 @@
     <!-- ── classes ─────────────────────────── -->
     <section class="screen" id="classes">
       <div class="topstrip">
-        <span class="autosave">3 classes · 95 students</span>
+        <span class="autosave">3 teaching groups · 90 students · Session May 2027</span>
         <span class="spacer"></span>
         <button class="b">New class</button>
       </div>
 
       <div class="body">
         <h1>Classes</h1>
-        <div class="sub">A class is a group of students · the curriculum is chosen when you create it</div>
+        <div class="sub">A teaching group sits on one curriculum · the curriculum is chosen when you create the group</div>
 
         <div class="cwrap" style="margin-top:16px">
           <div>
             <div class="bt">
-              <div class="r h" style="grid-template-columns:90px 1.4fr 110px 130px 130px 40px">
-                <div>Class</div><div>Curriculum</div><div>Students</div><div>Join code</div><div>Last active</div><div></div>
+              <div class="r h" style="grid-template-columns:76px minmax(0,1fr) 84px 108px 96px 112px 24px">
+                <div>Class</div><div>Curriculum</div><div>Students</div><div>Join code</div><div>Session</div><div>Last active</div><div></div>
               </div>
-              <div class="r crow" style="grid-template-columns:90px 1.4fr 110px 130px 130px 40px">
-                <div class="nm">4B</div><div><span class="cchip">F4 Geography</span></div>
+              <div class="r crow" style="grid-template-columns:76px minmax(0,1fr) 84px 108px 96px 112px 24px">
+                <div class="nm">DP1-A</div><div><span class="cchip">IB Geography HL</span></div>
                 <div class="mono">32</div><div class="mono">G7QX2M</div>
-                <div class="mono dim2">today</div><div class="arrow">→</div>
+                <div class="mono dim3">May 2027</div><div class="mono dim2">today</div><div class="arrow">→</div>
               </div>
-              <div class="r crow" style="grid-template-columns:90px 1.4fr 110px 130px 130px 40px">
-                <div class="nm">4C</div><div><span class="cchip">F4 Geography</span></div>
+              <div class="r crow" style="grid-template-columns:76px minmax(0,1fr) 84px 108px 96px 112px 24px">
+                <div class="nm">DP1-B</div><div><span class="cchip">IB Geography HL</span></div>
                 <div class="mono">30</div><div class="mono">M3TP9D</div>
-                <div class="mono dim2">yesterday</div><div class="arrow">→</div>
+                <div class="mono dim3">May 2027</div><div class="mono dim2">yesterday</div><div class="arrow">→</div>
               </div>
-              <div class="r crow" style="grid-template-columns:90px 1.4fr 110px 130px 130px 40px">
-                <div class="nm">5A</div><div><span class="cchip">F5 Geography</span></div>
+              <div class="r crow" style="grid-template-columns:76px minmax(0,1fr) 84px 108px 96px 112px 24px">
+                <div class="nm">DP2-A</div><div><span class="cchip">IB Geography SL</span></div>
                 <div class="mono">28</div><div class="mono">B8HVR4</div>
-                <div class="mono dim2">today</div><div class="arrow">→</div>
+                <div class="mono dim3">May 2027</div><div class="mono dim2">today</div><div class="arrow">→</div>
               </div>
             </div>
-            <div class="qfoot"><span>4B and 4C share F4 Geography: editing it changes both</span></div>
-            <div class="note" style="margin-top:14px;max-width:620px;font-size:11.5px;line-height:1.6;color:var(--ink-3)">
-              A class holds students. A curriculum holds notes and questions. Changing a curriculum changes
-              every class sitting it, so a mid-term edit is a decision about two classes at once.
+            <div class="qfoot"><span>DP1-A and DP1-B share IB Geography HL: editing a unit changes both</span></div>
+            <div class="note" style="margin-top:14px;max-width:640px">
+              A class holds students. A curriculum holds units, notes, questions and mark schemes. Changing a
+              curriculum changes every group sitting it, so a mid-term edit is a decision about two DP1 groups at once.
+            </div>
+
+            <div class="usage">
+              <div class="uh"><span>Curriculum usage</span><span>students · session May 2027</span></div>
+              <div class="urow">
+                <span class="un">IB Geography HL</span>
+                <span class="ub"><i style="width:100%"></i></span>
+                <span class="mono">62</span><span class="mono dim3">2 groups</span>
+              </div>
+              <div class="urow">
+                <span class="un">IB Geography SL</span>
+                <span class="ub teal"><i style="width:45%"></i></span>
+                <span class="mono">28</span><span class="mono dim3">1 group</span>
+              </div>
             </div>
           </div>
 
           <div class="newc">
             <div class="lbl">New class</div>
             <div class="fl">Class name</div>
-            <div class="fld">4D</div>
+            <div class="fld">DP1-C</div>
             <div class="fl" style="margin-top:2px">Curriculum</div>
-            <div class="sel">F4 Geography <i>▾</i></div>
-            <div class="hint">Content lives in the curriculum, not the class. Two classes on the same curriculum share every note and question.</div>
+            <div class="sel">IB Geography HL <i>▾</i></div>
+            <div class="fl" style="margin-top:2px">Session</div>
+            <div class="sel">May 2027 <i>▾</i></div>
+            <div class="hint">Content lives in the curriculum, not the class. Two groups on the same curriculum share every note, question and mark scheme.</div>
             <button class="b solid" style="margin-top:2px">Create class</button>
-            <div class="hint">A join code is generated when the class is created.</div>
+            <div class="hint">A join code is generated when the group is created.</div>
           </div>
         </div>
       </div>
@@ -595,18 +808,18 @@
       <div class="topstrip">
         <a class="back" href="#classes">← Classes</a>
         <span class="div"></span>
-        <span class="autosave">32 students · join code G7QX2M</span>
+        <span class="autosave">DP1-A · 32 students · G7QX2M</span>
         <span class="spacer"></span>
         <button class="b">Add student</button>
         <button class="b" style="margin-left:8px">Import CSV</button>
       </div>
 
       <div class="body">
-        <div class="chead" style="margin-bottom:12px">
+        <div class="chead" style="margin-bottom:14px">
           <div>
-            <h1>4B</h1>
-            <div class="sub" style="display:flex;align-items:center;gap:14px;margin-top:9px">
-              <span class="cchip">F4 Geography</span>
+            <h1>DP1-A</h1>
+            <div class="sub" style="display:flex;align-items:center;gap:14px;margin-top:10px">
+              <span class="cchip">IB Geography HL</span>
               <a class="rm" href="#curriculum">Open curriculum →</a>
             </div>
           </div>
@@ -614,179 +827,165 @@
           <div class="joincode"><span>Join code</span><b>G7QX2M</b><button class="b sm">Copy</button></div>
         </div>
 
-        <div class="bt">
-          <div class="r h" style="grid-template-columns:minmax(200px,1.6fr) 110px 130px 130px 80px">
-            <div>Student</div><div>Joined</div><div>Answered</div><div>Last active</div><div></div>
+        <div class="iastrip">
+          <span class="lbl">IA progress</span>
+          <span class="step done"><b>4</b> Topic</span>
+          <span class="step done"><b>9</b> Research Q</span>
+          <span class="step"><b>12</b> Fieldwork</span>
+          <span class="step"><b>6</b> Draft</span>
+          <span class="step"><b>1</b> Submitted</span>
+          <span class="spacer"></span>
+          <a class="rm" href="#">Common report →</a>
+        </div>
+
+        <div class="bt dense">
+          <div class="r h" style="grid-template-columns:minmax(190px,1.5fr) 92px 96px 116px 96px">
+            <div>Student</div><div>Joined</div><div>Questions</div><div>IA stage</div><div>Last active</div>
           </div>
 
-          <div class="r" style="grid-template-columns:minmax(200px,1.6fr) 110px 130px 130px 80px">
-            <div class="nm">Chan Ka-yan</div>
-            <div class="mono dim2">2 Sep</div>
-            <div class="mono">86 items</div>
-            <div class="mono dim2">today</div>
-            <div><a class="rm" href="#">Remove</a></div>
+          <div class="r" style="grid-template-columns:minmax(190px,1.5fr) 92px 96px 116px 96px">
+            <div class="nm">Adeyemi Amara</div><div class="mono dim2">2 Sep</div>
+            <div class="mono">86</div><div class="lvl">Draft</div><div class="mono dim2">today</div>
           </div>
-          <div class="r" style="grid-template-columns:minmax(200px,1.6fr) 110px 130px 130px 80px">
-            <div class="nm">Cheung Ho-yin</div>
-            <div class="mono dim2">2 Sep</div>
-            <div class="mono">41 items</div>
-            <div class="mono hot">9 days</div>
-            <div><a class="rm" href="#">Remove</a></div>
+          <div class="r" style="grid-template-columns:minmax(190px,1.5fr) 92px 96px 116px 96px">
+            <div class="nm">Andersen Noah</div><div class="mono dim2">2 Sep</div>
+            <div class="mono">41</div><div class="lvl">Fieldwork</div><div class="mono hot">9 days</div>
           </div>
-          <div class="r" style="grid-template-columns:minmax(200px,1.6fr) 110px 130px 130px 80px">
-            <div class="nm">Chu Hoi-yan</div>
-            <div class="mono dim2">3 Sep</div>
-            <div class="mono">79 items</div>
-            <div class="mono dim2">today</div>
-            <div><a class="rm" href="#">Remove</a></div>
+          <div class="r" style="grid-template-columns:minmax(190px,1.5fr) 92px 96px 116px 96px">
+            <div class="nm">Bianchi Sofia</div><div class="mono dim2">3 Sep</div>
+            <div class="mono">79</div><div class="lvl">Submitted</div><div class="mono dim2">today</div>
           </div>
-          <div class="r" style="grid-template-columns:minmax(200px,1.6fr) 110px 130px 130px 80px">
-            <div class="nm">Fung Wai-lam</div>
-            <div class="mono dim2">3 Sep</div>
-            <div class="mono">92 items</div>
-            <div class="mono dim2">today</div>
-            <div><a class="rm" href="#">Remove</a></div>
+          <div class="r" style="grid-template-columns:minmax(190px,1.5fr) 92px 96px 116px 96px">
+            <div class="nm">Dubois Lucas</div><div class="mono dim2">3 Sep</div>
+            <div class="mono">92</div><div class="lvl">Draft</div><div class="mono dim2">today</div>
           </div>
-          <div class="r" style="grid-template-columns:minmax(200px,1.6fr) 110px 130px 130px 80px">
-            <div class="nm">Ho Man-hei</div>
-            <div class="mono dim2">5 Sep</div>
-            <div class="mono">63 items</div>
-            <div class="mono dim2">yesterday</div>
-            <div><a class="rm" href="#">Remove</a></div>
+          <div class="r" style="grid-template-columns:minmax(190px,1.5fr) 92px 96px 116px 96px">
+            <div class="nm">Haddad Youssef</div><div class="mono dim2">5 Sep</div>
+            <div class="mono">63</div><div class="lvl">Research Q</div><div class="mono dim2">yesterday</div>
           </div>
-          <div class="r" style="grid-template-columns:minmax(200px,1.6fr) 110px 130px 130px 80px">
-            <div class="nm">Kwok Yat-long</div>
-            <div class="mono dim2">5 Sep</div>
-            <div class="mono">88 items</div>
-            <div class="mono dim2">today</div>
-            <div><a class="rm" href="#">Remove</a></div>
+          <div class="r" style="grid-template-columns:minmax(190px,1.5fr) 92px 96px 116px 96px">
+            <div class="nm">Ivanov Mark</div><div class="mono dim2">5 Sep</div>
+            <div class="mono">88</div><div class="lvl">Fieldwork</div><div class="mono dim2">today</div>
           </div>
-          <div class="r" style="grid-template-columns:minmax(200px,1.6fr) 110px 130px 130px 80px">
-            <div class="nm">Lam Hoi-ching</div>
-            <div class="mono dim2">8 Sep</div>
-            <div class="mono">52 items</div>
-            <div class="mono hot">8 days</div>
-            <div><a class="rm" href="#">Remove</a></div>
+          <div class="r" style="grid-template-columns:minmax(190px,1.5fr) 92px 96px 116px 96px">
+            <div class="nm">Kowalski Zofia</div><div class="mono dim2">8 Sep</div>
+            <div class="mono">52</div><div class="lvl">Topic</div><div class="mono hot">8 days</div>
           </div>
-          <div class="r" style="grid-template-columns:minmax(200px,1.6fr) 110px 130px 130px 80px">
-            <div class="nm">Lau Hiu-tung</div>
-            <div class="mono dim2">8 Sep</div>
-            <div class="mono">74 items</div>
-            <div class="mono dim2">today</div>
-            <div><a class="rm" href="#">Remove</a></div>
+          <div class="r" style="grid-template-columns:minmax(190px,1.5fr) 92px 96px 116px 96px">
+            <div class="nm">Lindqvist Freya</div><div class="mono dim2">8 Sep</div>
+            <div class="mono">74</div><div class="lvl">Draft</div><div class="mono dim2">today</div>
           </div>
-          <div class="r" style="grid-template-columns:minmax(200px,1.6fr) 110px 130px 130px 80px">
-            <div class="nm">Lee Wing-sze</div>
-            <div class="mono dim2">8 Sep</div>
-            <div class="mono">91 items</div>
-            <div class="mono dim2">today</div>
-            <div><a class="rm" href="#">Remove</a></div>
+          <div class="r" style="grid-template-columns:minmax(190px,1.5fr) 92px 96px 116px 96px">
+            <div class="nm">Meyer Anouk</div><div class="mono dim2">8 Sep</div>
+            <div class="mono">91</div><div class="lvl">Fieldwork</div><div class="mono dim2">today</div>
           </div>
-          <div class="r" style="grid-template-columns:minmax(200px,1.6fr) 110px 130px 130px 80px">
-            <div class="nm">Mak Cheuk-yiu</div>
-            <div class="mono dim2">11 Sep</div>
-            <div class="mono">84 items</div>
-            <div class="mono dim2">today</div>
-            <div><a class="rm" href="#">Remove</a></div>
+          <div class="r" style="grid-template-columns:minmax(190px,1.5fr) 92px 96px 116px 96px">
+            <div class="nm">Nair Priya</div><div class="mono dim2">11 Sep</div>
+            <div class="mono">84</div><div class="lvl">Research Q</div><div class="mono dim2">today</div>
           </div>
-          <div class="r" style="grid-template-columns:minmax(200px,1.6fr) 110px 130px 130px 80px">
-            <div class="nm">Ng Chun-kit</div>
-            <div class="mono dim2">11 Sep</div>
-            <div class="mono">61 items</div>
-            <div class="mono dim2">today</div>
-            <div><a class="rm" href="#">Remove</a></div>
+          <div class="r" style="grid-template-columns:minmax(190px,1.5fr) 92px 96px 116px 96px">
+            <div class="nm">Okafor Chidi</div><div class="mono dim2">11 Sep</div>
+            <div class="mono">61</div><div class="lvl">Fieldwork</div><div class="mono dim2">today</div>
           </div>
-          <div class="r" style="grid-template-columns:minmax(200px,1.6fr) 110px 130px 130px 80px">
-            <div class="nm">Poon Chi-hang</div>
-            <div class="mono dim2">12 Sep</div>
-            <div class="mono">94 items</div>
-            <div class="mono dim2">today</div>
-            <div><a class="rm" href="#">Remove</a></div>
+          <div class="r" style="grid-template-columns:minmax(190px,1.5fr) 92px 96px 116px 96px">
+            <div class="nm">Rossi Elena</div><div class="mono dim2">12 Sep</div>
+            <div class="mono">94</div><div class="lvl">Draft</div><div class="mono dim2">today</div>
           </div>
-          <div class="r" style="grid-template-columns:minmax(200px,1.6fr) 110px 130px 130px 80px">
-            <div class="nm">Sit Ka-woon</div>
-            <div class="mono dim2">12 Sep</div>
-            <div class="mono">81 items</div>
-            <div class="mono dim2">today</div>
-            <div><a class="rm" href="#">Remove</a></div>
-          </div>
-          <div class="r" style="grid-template-columns:minmax(200px,1.6fr) 110px 130px 130px 80px">
-            <div class="nm">So Tsz-wing</div>
-            <div class="mono dim2">15 Sep</div>
-            <div class="mono">69 items</div>
-            <div class="mono dim2">yesterday</div>
-            <div><a class="rm" href="#">Remove</a></div>
-          </div>
-          <div class="r" style="grid-template-columns:minmax(200px,1.6fr) 110px 130px 130px 80px">
-            <div class="nm">Tang Sze-ching</div>
-            <div class="mono dim2">15 Sep</div>
-            <div class="mono">76 items</div>
-            <div class="mono dim2">today</div>
-            <div><a class="rm" href="#">Remove</a></div>
-          </div>
-          <div class="r" style="grid-template-columns:minmax(200px,1.6fr) 110px 130px 130px 80px">
-            <div class="nm">Tsang Yuen</div>
-            <div class="mono dim2">16 Sep</div>
-            <div class="mono">58 items</div>
-            <div class="mono dim2">today</div>
-            <div><a class="rm" href="#">Remove</a></div>
+          <div class="r" style="grid-template-columns:minmax(190px,1.5fr) 92px 96px 116px 96px">
+            <div class="nm">Silva Tomás</div><div class="mono dim2">12 Sep</div>
+            <div class="mono">81</div><div class="lvl">Topic</div><div class="mono dim2">today</div>
           </div>
         </div>
-        <div class="qfoot"><span>16 of 32 shown</span><a class="rm" href="#">Show all</a></div>
+        <div class="qfoot"><span>13 of 32 shown</span><a class="rm" href="#">Show all</a></div>
       </div>
     </section>
 
     <!-- ── admin ───────────────────────────── -->
     <section class="screen" id="admin">
-      <div class="body">
-        <h1>Admin</h1>
-        <div class="sub">Single school install · 3 teachers · 3 curricula · 3 classes · 95 students</div>
+      <div class="topstrip">
+        <span class="autosave">IB Diploma Programme · Session May 2027</span>
+        <span class="spacer"></span>
+        <button class="b">Export roster</button>
+      </div>
 
-        <div class="qfoot" style="padding:18px 4px 8px"><span>Curricula</span><span>owned by one teacher · shared by any number of classes</span></div>
+      <div class="body admin">
+        <h1>Admin</h1>
+        <div class="sub">Single school install · 4 teachers · 4 curricula · 3 teaching groups · 90 students</div>
+
+        <div class="qfoot" style="padding:18px 4px 8px"><span>Curricula</span><span>owned by one teacher · shared by any number of groups</span></div>
         <div class="bt">
-          <div class="r h" style="grid-template-columns:1.2fr 1fr 100px 100px 110px">
-            <div>Curriculum</div><div>Owner</div><div>Classes</div><div>Chapters</div><div>State</div>
+          <div class="r h" style="grid-template-columns:1.2fr 1fr 90px 90px 80px 100px">
+            <div>Curriculum</div><div>Owner</div><div>Programme</div><div>Groups</div><div>Units</div><div>State</div>
           </div>
 
-        <div class="r" style="grid-template-columns:1.2fr 1fr 100px 100px 110px">
-          <div class="nm">F4 Geography</div><div class="mono dim2">Mr. Cheung</div>
-          <div class="mono">32</div><div class="mono">6</div>
-          <div class="lvl">Published</div>
-        </div>
-        <div class="r" style="grid-template-columns:1.2fr 1fr 100px 100px 110px">
-          <div class="nm">F5 Geography</div><div class="mono dim2">Mr. Cheung</div>
-          <div class="mono">28</div><div class="mono">6</div>
-          <div class="lvl">Published</div>
-        </div>
-        <div class="r" style="grid-template-columns:1.2fr 1fr 100px 100px 110px">
-          <div class="nm">F4 ICT</div><div class="mono dim2">Mr. Lau</div>
-          <div class="mono">35</div><div class="mono">5</div>
-          <div class="lvl">Draft</div>
-        </div>
+          <div class="r" style="grid-template-columns:1.2fr 1fr 90px 90px 80px 100px">
+            <div class="nm">IB Geography HL</div><div class="mono dim2">Mr. Whitfield</div>
+            <div class="mono">DP1</div><div class="mono">2</div><div class="mono">6</div>
+            <div class="lvl">Published</div>
+          </div>
+          <div class="r" style="grid-template-columns:1.2fr 1fr 90px 90px 80px 100px">
+            <div class="nm">IB Geography SL</div><div class="mono dim2">Mr. Whitfield</div>
+            <div class="mono">DP2</div><div class="mono">1</div><div class="mono">6</div>
+            <div class="lvl">Published</div>
+          </div>
+          <div class="r" style="grid-template-columns:1.2fr 1fr 90px 90px 80px 100px">
+            <div class="nm">IB ESS SL</div><div class="mono dim2">Mr. Delgado</div>
+            <div class="mono">DP1</div><div class="mono">0</div><div class="mono">4</div>
+            <div class="lvl">Draft</div>
+          </div>
+          <div class="r" style="grid-template-columns:1.2fr 1fr 90px 90px 80px 100px">
+            <div class="nm">IB Geography HL <span class="mono dim3">2028</span></div><div class="mono dim2">Ms. Laurent</div>
+            <div class="mono">DP1</div><div class="mono">0</div><div class="mono">0</div>
+            <div class="lvl">Draft</div>
+          </div>
         </div>
 
         <div class="qfoot" style="padding:18px 4px 8px"><span>Teachers</span><span>role changes are logged</span></div>
         <div class="bt">
-          <div class="r h" style="grid-template-columns:1.2fr 1.8fr 120px 110px">
+          <div class="r h" style="grid-template-columns:1.1fr 1.7fr 150px 90px">
             <div>Name</div><div>Email</div><div>Role</div><div>Curricula</div>
           </div>
 
-        <div class="r" style="grid-template-columns:1.2fr 1.8fr 120px 110px">
-          <div class="nm">Mr. Cheung</div><div class="mono dim2">cheung@school.edu.hk</div>
-          <div class="lvl">Teacher</div><div class="mono">2</div>
+          <div class="r" style="grid-template-columns:1.1fr 1.7fr 150px 90px">
+            <div class="nm">Mr. Whitfield</div><div class="mono dim2">whitfield@school.edu</div>
+            <div class="lvl">Teacher · Examiner</div><div class="mono">2</div>
+          </div>
+          <div class="r" style="grid-template-columns:1.1fr 1.7fr 150px 90px">
+            <div class="nm">Mr. Delgado</div><div class="mono dim2">delgado@school.edu</div>
+            <div class="lvl">Teacher</div><div class="mono">1</div>
+          </div>
+          <div class="r" style="grid-template-columns:1.1fr 1.7fr 150px 90px">
+            <div class="nm">Ms. Laurent</div><div class="mono dim2">laurent@school.edu</div>
+            <div class="lvl">DP Coordinator</div><div class="mono">1</div>
+          </div>
+          <div class="r" style="grid-template-columns:1.1fr 1.7fr 150px 90px">
+            <div class="nm">IT Admin</div><div class="mono dim2">admin@school.edu</div>
+            <div class="lvl">Admin</div><div class="mono">—</div>
+          </div>
         </div>
-        <div class="r" style="grid-template-columns:1.2fr 1.8fr 120px 110px">
-          <div class="nm">Mr. Lau</div><div class="mono dim2">lau@school.edu.hk</div>
-          <div class="lvl">Teacher</div><div class="mono">1</div>
-        </div>
-        <div class="r" style="grid-template-columns:1.2fr 1.8fr 120px 110px">
-          <div class="nm">Ms. Ho</div><div class="mono dim2">ho@school.edu.hk</div>
-          <div class="lvl">Teacher</div><div class="mono">1</div>
-        </div>
-        <div class="r" style="grid-template-columns:1.2fr 1.8fr 120px 110px">
-          <div class="nm">IT Admin</div><div class="mono dim2">admin@school.edu.hk</div>
-          <div class="lvl">Admin</div><div class="mono">—</div>
-        </div>
+
+        <div class="qfoot" style="padding:18px 4px 8px"><span>Session milestones</span><span>May 2027 · school calendar</span></div>
+        <div class="bt">
+          <div class="r h" style="grid-template-columns:1.3fr 1.2fr 140px 150px">
+            <div>Milestone</div><div>Applies to</div><div>Date</div><div>Owner</div>
+          </div>
+
+          <div class="r" style="grid-template-columns:1.3fr 1.2fr 140px 150px">
+            <div class="nm">IA fieldwork window</div><div class="mono dim2">DP1 · Geography</div>
+            <div class="deadline">1 Feb 2027</div><div class="mono dim2">Mr. Whitfield</div>
+          </div>
+          <div class="r" style="grid-template-columns:1.3fr 1.2fr 140px 150px">
+            <div class="nm">Extended essay final</div><div class="mono dim2">DP2 · all subjects</div>
+            <div class="deadline">12 Mar 2027</div><div class="mono dim2">Ms. Laurent</div>
+          </div>
+          <div class="r" style="grid-template-columns:1.3fr 1.2fr 140px 150px">
+            <div class="nm">Paper 1 &amp; 2 exams</div><div class="mono dim2">DP2 · Geography</div>
+            <div class="deadline">4–5 May 2027</div><div class="mono dim2">DP Coordinator</div>
+          </div>
+          <div class="r" style="grid-template-columns:1.3fr 1.2fr 140px 150px">
+            <div class="nm">Results released</div><div class="mono dim2">DP1 · DP2</div>
+            <div class="deadline">6 Jul 2027</div><div class="mono dim2">IB</div>
+          </div>
         </div>
       </div>
     </section>
@@ -794,21 +993,30 @@
     <!-- ── preview ─────────────────────────── -->
     <section class="screen" id="preview">
       <div class="prev">
-        <div class="ph">Preview · as a student sees it</div>
+        <div class="ph">Preview · as a DP student sees it</div>
         <div class="phone">
-          <div class="bar">F4 Geography <i>3 of 14</i></div>
+          <div class="bar">IB Geography HL <i>3 of 10</i></div>
           <div class="in">
-            <h3>Why Hong Kong is humid in summer</h3>
-            <p>In summer the south-west monsoon carries warm, moist air from the Indian Ocean and the South China Sea. Because the air is warm it can hold a lot of water vapour, so relative humidity stays above 80% for most of June to August.</p>
+            <div class="eyebrow">Unit 2 · Climate</div>
+            <h3>Why the south-west monsoon brings summer rain</h3>
+            <p>In summer the south-west monsoon carries warm, moist air from the Indian Ocean and the Bay of Bengal across South and South-east Asia. Warm air holds more water vapour, so relative humidity stays above 80% for most of the season.</p>
             <div class="tbl">
               <div>Summer</div><div>Winter</div>
               <div>South-west monsoon</div><div>North-east monsoon</div>
               <div>Maritime, moist</div><div>Continental, dry</div>
             </div>
-            <div class="callout"><b>Marking</b><span>Name the wind direction, not just “moist air”. The mark is for the direction and the source region.</span></div>
+            <div class="callout"><b>Explain</b><span>Give reasons in order and link cause to outcome.</span></div>
+            <div class="score"><span>LAST PRACTICE</span><b>5 / 7</b></div>
+            <div class="pbtn">Practice this note</div>
+            <div class="keyterm">
+              <span>Key term</span>
+              <b>Relative humidity</b>
+              <p>The water vapour in the air as a percentage of the maximum it could hold at that temperature.</p>
+            </div>
+            <div class="next"><span>Next note</span><b>Reading a climate risk map →</b></div>
           </div>
         </div>
-        <button class="b" style="background:#111;color:#F2EFE6;border-color:#F2EFE6;box-shadow:3px 3px 0 #4A4A45">Back to the editor</button>
+        <button class="b" style="background:transparent;color:#E7EEF5;border-color:rgba(231,238,245,.45);box-shadow:none">Back to the editor</button>
       </div>
     </section>
 
@@ -865,7 +1073,7 @@
   })();
 
   addEventListener("hashchange", () => show(location.hash.slice(1)));
-  document.querySelectorAll('a[href="#preview"], .b').forEach(el => {
+  document.querySelectorAll("#curriculum .b, #preview .b").forEach(el => {
     if (el.textContent.trim() === "Preview as student") el.addEventListener("click", () => { location.hash = "preview"; });
     if (el.textContent.trim() === "Back to the editor") el.addEventListener("click", () => { location.hash = "curriculum"; });
   });

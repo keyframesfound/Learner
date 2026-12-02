@@ -1,0 +1,36 @@
+{
+  "slug": "indexing",
+  "module": "ict.e2c",
+  "words": [
+    {
+      "word": "index",
+      "meaning": "索引",
+      "example": "The index tells you where an element sits in the list."
+    },
+    {
+      "word": "list",
+      "meaning": "列表",
+      "example": "A list holds several values in order."
+    },
+    {
+      "word": "element",
+      "meaning": "元素",
+      "example": "Each element in the list has its own index."
+    },
+    {
+      "word": "zero-based",
+      "meaning": "由零開始",
+      "example": "Indexing is zero-based, so the first element is at 0."
+    },
+    {
+      "word": "slice",
+      "meaning": "切片",
+      "example": "A slice copies part of the list, such as xs[0:2]."
+    },
+    {
+      "word": "negative index",
+      "meaning": "負索引",
+      "example": "xs[-1] uses a negative index to reach the last element."
+    }
+  ]
+}

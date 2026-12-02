@@ -1,0 +1,156 @@
+/* Cards — the collection grid and the selected-card plate.
+   Every selector is scoped to .v-cards and every class carries a cc- prefix, so
+   this file cannot reach another screen or collide with components/card.css
+   (.v-card), which it deliberately does not restyle. */
+
+.v-cards {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding-bottom: 24px;
+  background: var(--paper);
+}
+
+/* ── header — the board's .bhead ─────────────── */
+.v-cards .bhead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 18px 12px;
+}
+.v-cards .bhead h1 {
+  font-family: var(--font-display);
+  font-size: 27px;
+  letter-spacing: -.8px;
+  line-height: 1;
+}
+.v-cards .bhead p {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .7px;
+  color: var(--ink-3);
+  text-transform: uppercase;
+}
+
+/* ── the selected card, on its own plate ────── */
+.v-cards .cc-detail {
+  display: grid;
+  gap: 10px;
+  margin: 6px 16px 0;
+  padding: 10px;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
+  /* a hard offset, never a blur */
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.v-cards .cc-error {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .3px;
+  line-height: 1.5;
+  color: var(--red-ink);
+}
+
+/* ── grid ───────────────────────────────────── */
+.v-cards .cc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: 12px;
+  padding: 16px;
+  list-style: none;
+}
+.v-cards .cc-cell {
+  position: relative;
+  border-radius: 12px;
+  min-width: 0;
+}
+/* selection is a lime ring outside the card's own ink border */
+.v-cards .cc-cell.is-on {
+  outline: 4px solid var(--lime);
+  outline-offset: 2px;
+}
+.v-cards .cc-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+}
+.v-cards .cc-hit:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+.v-cards .cc-hit:disabled { cursor: default; }
+
+/* ── nobody on the roster ───────────────────── */
+.v-cards .blank {
+  margin: 16px;
+  border: 3px dashed var(--line);
+  border-radius: 10px;
+  padding: 20px 16px;
+  text-align: center;
+}
+.v-cards .blank b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 15px;
+  letter-spacing: -.3px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.v-cards .blank-cta {
+  display: inline-grid;
+  place-items: center;
+  min-height: 36px;
+  margin-top: 12px;
+  padding: 0 12px;
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--lime);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .6px;
+  text-decoration: none;
+  box-shadow: 3px 3px 0 var(--line);
+}
+.v-cards .blank-cta:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* ── desktop: the collection gets the width, the plate stays a card ── */
+@media (min-width: 900px) {
+  .v-cards {
+    max-width: 900px;
+    padding-top: 8px;
+  }
+  .v-cards .bhead { padding: 26px 32px 14px; }
+  .v-cards .bhead h1 { font-size: 38px; }
+  .v-cards .cc-detail {
+    max-width: 440px;
+    margin: 10px auto 0;
+  }
+  .v-cards .cc-grid {
+    grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+    padding: 24px 32px 32px;
+    gap: 16px;
+  }
+  .v-cards .blank { margin: 24px 32px; }
+}
+
+@media (max-width: 359px) {
+  .v-cards .cc-grid {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+}
