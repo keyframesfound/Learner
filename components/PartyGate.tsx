@@ -220,8 +220,8 @@ export default function PartyGate({ sources }: { sources: RaidSource[] }) {
 
         {sources.length === 0 ? (
           <div className="party-note" style={{ margin: "14px 16px 0" }}>
-            You are not in a class yet. A teacher has to add you before you can raid —
-            ask them for the class join code.
+            You are not in a class yet, so the raid falls back to the default curriculum.
+            Ask a teacher for the class join code to pick your own.
           </div>
         ) : (
           <>
@@ -268,7 +268,7 @@ export default function PartyGate({ sources }: { sources: RaidSource[] }) {
         )}
 
         <div className="party-grid">
-          <button className="party-card" onClick={create} disabled={busy || sources.length === 0}>
+          <button className="party-card" onClick={create} disabled={busy}>
             <span className="pc-top">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
                 strokeWidth="2.2" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>

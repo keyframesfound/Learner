@@ -115,3 +115,15 @@
   .v-path .row{ transition:none; }
   .v-path .row:active{ transform:none; }
 }
+
+/* the classroom sits behind the path, scrimmed to paper so the rows stay readable */
+.v-path {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(rgba(242, 239, 230, .80), rgba(242, 239, 230, .88)),
+    url("/learner/scene/classroom.png");
+  background-size: cover;
+  background-position: center 58%;
+  background-attachment: fixed;
+  image-rendering: pixelated;
+}
