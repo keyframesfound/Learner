@@ -17,3 +17,7 @@ backups/
 *.tsbuildinfo
 *.apps.googleusercontent.com.json
 client_secret*.json
+
+# local Supabase rewrite prototype, never deployed (see docs/ARCHITECTURE.md)
+drill-raid/
+

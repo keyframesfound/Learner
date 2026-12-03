@@ -3,7 +3,13 @@
 set -e
 export PATH=/usr/lib/postgresql/16/bin:$PATH
 cd /home/developer/learner
+# The live tree is the source of truth for what is serving /learner, so anything
+# uncommitted here must reach GitHub before this script resets the tree to it.
+if [ -x ops/publish.sh ]; then
+  ops/publish.sh "pre-deploy" || echo "publish: warning"
+fi
 git checkout -- . 2>/dev/null || true
+
 git fetch --all -q
 git reset --hard origin/main
 
